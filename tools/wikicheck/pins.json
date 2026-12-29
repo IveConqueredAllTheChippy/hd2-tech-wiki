@@ -1,0 +1,10 @@
+{
+ "docs/contribute/closed-topics.md": "9ab9efc49a208c9145704ce4",
+ "CONTRIBUTING.md": "dcf9bb987d4445feddefca68",
+ "SECURITY.md": "efd187d86a91dc6f6b33a18a",
+ ".github/PULL_REQUEST_TEMPLATE.md": "43de94d442feb8eeade769cc",
+ ".github/ISSUE_TEMPLATE/know.yml": "3320dcdcf29e8efadeea14ce",
+ "tools/wikicheck/rules.json": "1df365091ce699f4626369dd",
+ "tools/wikicheck/wikicheck.py": "762bae425e5ae1a16bb86e9f",
+ "tools/wikicheck/test_wikicheck.py": "5e014eb91d734b3fd29aa151"
+}

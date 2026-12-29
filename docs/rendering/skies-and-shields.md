@@ -1,0 +1,79 @@
+---
+title: "Skies and shields"
+description: "Which skies exist as pictures, and what energy shields are made of."
+type: concept
+confidence: partly
+builds: "2026-12-08"
+verified: 2026-12-10
+picture: pictures/shield.jpg
+sources:
+  - "Own search of build 2026-12-08"
+  - "A working preview: [filediver_Norftech-Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition)"
+---
+# Skies and shields
+
+<!-- page-info:start -->
+<div class="infobox partly" markdown>
+
+**Skies and shields**{ .infobox-title }
+
+![](../assets/pictures/shield.jpg){ .infobox-photo }
+
+| | |
+|---|---|
+| Type | Concept |
+| How sure | [Partly confirmed](../start/confidence.md){ .sure } |
+| Builds | 2026-12-08 |
+| Last checked | 2026-12-10 |
+
+</div>
+<!-- page-info:end -->
+
+## Skies
+
+<!-- contents:start -->
+<details class="contents" open markdown>
+<summary>Contents</summary>
+
+[TOC]
+
+</details>
+<!-- contents:end -->
+
+**There are no sky pictures for each planet.** Only two shading environments exist in the build, and both use the same picture, `midday/skydome`. Mission skies are calculated by the engine's atmosphere and cloud shaders.
+
+A viewer that wants a sky can use `midday/skydome` as an all-round background. It is laid out as an equirectangular picture and holds high-range values, so it needs an exposure setting.
+
+## Energy shields
+
+Seventeen units carry a shield shader. They include the shielded exosuits, the Illuminate gate, the directional shield and the shield backpack. A good likeness needs three things:
+
+<figure class="photo" markdown="span">![Three energy shields: blue, honeycomb and dome](../assets/pictures/shields.jpg)<figcaption>Three shields drawn with those three things.</figcaption></figure>
+
+- a rim that is brighter where the surface turns away from the camera,
+- the material's own colour, brought to a normal range because the stored value is very dark or very bright,
+- `noise_map_01` and `normal_map_01` sliding across the surface with time.
+
+The shields of Illuminate Overseers and tripods are particle effects. Looking for them among unit materials finds nothing.
+
+## Not known
+
+- Ripples where a shot hits, the glow where a shield cuts the ground, and the colour change with damage.
+- The formulas of the calculated sky.
+
+<!-- page-foot:start -->
+## Sources
+
+1. Own search of build 2026-12-08
+2. A working preview: [filediver_Norftech-Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition)
+
+<div class="navbox" markdown>
+
+**[Rendering](../rendering/index.md)**{ .navbox-title }
+
+| | |
+|---|---|
+|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · **Skies and shields** · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
+
+</div>
+<!-- page-foot:end -->

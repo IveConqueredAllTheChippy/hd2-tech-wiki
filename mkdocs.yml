@@ -1,0 +1,164 @@
+site_name: HD2 Technical Reference
+site_description: Unofficial, community-written reference for Helldivers 2 file formats, engine structure and modding tools.
+site_url: https://iveconqueredallthechippy.github.io/hd2-tech-wiki/
+repo_url: https://github.com/IveConqueredAllTheChippy/hd2-tech-wiki
+repo_name: hd2-tech-wiki
+edit_uri: edit/main/docs/
+copyright: >-
+  Text CC BY-SA 4.0, code GPL-3.0-or-later. Game icons and pictures belong to their owners. Fan project, not affiliated with or
+  endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.
+
+theme:
+  name: material
+  font: false
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    edit: material/pencil
+    repo: fontawesome/brands/github
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.action.edit
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2-3
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.details
+
+extra_css:
+  - assets/extra.css
+extra_javascript:
+  - assets/hash-calculator.js
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Start here:
+      - start/index.md
+      - How sure are we?: start/confidence.md
+      - Glossary: start/glossary.md
+      - Tools: start/tools.md
+      - Hash calculator: start/hash-calculator.md
+      - Status of every page: start/status.md
+  - File formats:
+      - formats/index.md
+      - Containers:
+          - Archives: formats/archives.md
+          - Bundles (.nxa): formats/bundles.md
+          - Names and hashes: formats/hashes.md
+          - Packages: formats/packages.md
+          - Text tables: formats/strings.md
+          - Small helper tables: formats/small-tables.md
+      - Models:
+          - Units: formats/unit.md
+          - Mesh data: formats/mesh-data.md
+          - Geometry groups: formats/geometry-group.md
+          - Bones: formats/bones.md
+      - Movement:
+          - Animations: formats/animation.md
+          - State machines: formats/state-machine.md
+          - Ragdolls: formats/ragdoll.md
+          - Cloth: formats/cloth.md
+      - Surfaces:
+          - Materials: formats/material.md
+          - Shader containers: formats/shaders.md
+          - Textures: formats/texture.md
+          - Renderer setup: formats/renderer-setup.md
+      - Effects:
+          - Particle effects: formats/particles.md
+          - Camera shake: formats/camera-shake.md
+      - Physics:
+          - Collision shapes: formats/physics.md
+          - Surface properties: formats/surface-properties.md
+      - Worlds:
+          - Levels: formats/level.md
+          - Prefabs: formats/prefab.md
+          - Placed object roles: formats/placed-object-roles.md
+      - Interface:
+          - Fonts: formats/font.md
+          - Texture atlases: formats/texture-atlas.md
+          - Menus (XAML): formats/xaml.md
+      - Sound and video:
+          - Wwise audio: formats/wwise.md
+          - Sound events: formats/sound-events.md
+          - Bink video: formats/bink.md
+  - Rendering:
+      - rendering/index.md
+      - Colour tables: rendering/colour-tables.md
+      - Camo and patterns: rendering/camo-and-patterns.md
+      - Markings and dirt: rendering/markings-and-dirt.md
+      - Capes: rendering/capes.md
+      - Skin tones: rendering/skin.md
+      - Prop materials: rendering/props.md
+      - Rocks, plants and ground: rendering/world.md
+      - Effect materials: rendering/effects.md
+      - Skies and shields: rendering/skies-and-shields.md
+      - Planets: rendering/planets.md
+      - The war table: rendering/war-table.md
+      - Rebuilding materials in Blender: rendering/blender.md
+  - How things fit together:
+      - concepts/index.md
+      - Patch files: concepts/patch-files.md
+      - Layers and biome tags: concepts/level-layers.md
+      - Intact, wrecked and helper meshes: concepts/mesh-roles.md
+      - The Super Destroyer: concepts/super-destroyer.md
+      - Loading a level in Blender: concepts/level-in-blender.md
+      - Editing a level safely: concepts/editing-levels.md
+      - How clips are played: concepts/playback.md
+      - Mission maps: concepts/mission-maps.md
+      - Gravity, knockback and ragdolls: concepts/gravity-and-ragdolls.md
+      - Explosions, cover and armour: concepts/explosions-and-armour.md
+      - Weapon and stratagem numbers: concepts/weapon-numbers.md
+      - Enemy attack numbers: concepts/enemy-numbers.md
+      - How names are found: concepts/finding-names.md
+      - Traps for tool writers: concepts/traps.md
+  - Game versions:
+      - history/index.md
+      - Format changes: history/format-changes.md
+      - Patch by patch: history/patches.md
+      - Ragdolling over time: history/ragdolls.md
+      - File types by count: history/file-types.md
+      - The Backgammon playtest: history/backgammon.md
+      - Traces of older plans: history/traces.md
+      - Helldivers 1: history/helldivers-1.md
+  - Open questions: open-questions/index.md
+  - Contribute:
+      - contribute/index.md
+      - Page types: contribute/page-types.md
+      - Closed topics: contribute/closed-topics.md
+      - Licences and credit: contribute/licences.md

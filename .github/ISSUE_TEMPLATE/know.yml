@@ -1,0 +1,21 @@
+name: I know something that is missing
+description: Tell us in your own words. Somebody can turn it into a page.
+title: "New: "
+body:
+  - type: markdown
+    attributes:
+      value: "This is public. No keys, no game files, nothing about anti-cheat, nothing about the running game or its servers."
+  - type: textarea
+    id: what
+    attributes: { label: "What do you know?" }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: "How do you know?", description: "A public link, or your own check with numbers." }
+    validations: { required: true }
+  - type: input
+    id: build
+    attributes: { label: "Which game build?", placeholder: "2026-12-10" }
+  - type: input
+    id: credit
+    attributes: { label: "What name should we credit?" }

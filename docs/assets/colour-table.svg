@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="t d">
+<title id="t">How a colour table paints armour</title><desc id="d">The mask picks a row. Each column of that row is one setting.</desc>
+<rect width="720" height="290" rx="6" fill="#181818"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="start">Mask on the model</text>
+<text x="24" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="start">each channel is one paint slot</text>
+<rect x="24" y="72" width="120" height="32" rx="3" fill="#8c3b2a" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="93" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">slot 0</text>
+<rect x="24" y="104" width="120" height="32" rx="3" fill="#c9a227" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">slot 1</text>
+<rect x="24" y="136" width="120" height="32" rx="3" fill="#4b6b4a" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="157" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">slot 2</text>
+<rect x="24" y="168" width="120" height="32" rx="3" fill="#51606e" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="189" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">slot 3</text>
+<text x="230" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="start">material_lut: 23 pixels wide, one row for each slot</text>
+<text x="230" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="start">columns count from 0, left to right</text>
+<rect x="230" y="72" width="20" height="32" rx="3" fill="#8c3b2a" stroke="#181818" stroke-width="1"/>
+<rect x="250" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="270" y="72" width="20" height="32" rx="3" fill="#a08d7d" stroke="#181818" stroke-width="1"/>
+<rect x="290" y="72" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="310" y="72" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="330" y="72" width="20" height="32" rx="3" fill="#a08d7d" stroke="#181818" stroke-width="1"/>
+<rect x="350" y="72" width="20" height="32" rx="3" fill="#a08d7d" stroke="#181818" stroke-width="1"/>
+<rect x="370" y="72" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="390" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="410" y="72" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="430" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="450" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="470" y="72" width="20" height="32" rx="3" fill="#c5b8cf" stroke="#181818" stroke-width="1"/>
+<rect x="490" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="510" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="530" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="550" y="72" width="20" height="32" rx="3" fill="#6f7f58" stroke="#181818" stroke-width="1"/>
+<rect x="570" y="72" width="20" height="32" rx="3" fill="#4f5b3e" stroke="#181818" stroke-width="1"/>
+<rect x="590" y="72" width="20" height="32" rx="3" fill="#8d9170" stroke="#181818" stroke-width="1"/>
+<rect x="610" y="72" width="20" height="32" rx="3" fill="#3c4431" stroke="#181818" stroke-width="1"/>
+<rect x="630" y="72" width="20" height="32" rx="3" fill="#a3a07c" stroke="#181818" stroke-width="1"/>
+<rect x="650" y="72" width="20" height="32" rx="3" fill="#7a7a6a" stroke="#181818" stroke-width="1"/>
+<rect x="670" y="72" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="230" y="104" width="20" height="32" rx="3" fill="#c9a227" stroke="#181818" stroke-width="1"/>
+<rect x="250" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="270" y="104" width="20" height="32" rx="3" fill="#d9cfb0" stroke="#181818" stroke-width="1"/>
+<rect x="290" y="104" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="310" y="104" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="330" y="104" width="20" height="32" rx="3" fill="#d9cfb0" stroke="#181818" stroke-width="1"/>
+<rect x="350" y="104" width="20" height="32" rx="3" fill="#d9cfb0" stroke="#181818" stroke-width="1"/>
+<rect x="370" y="104" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="390" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="410" y="104" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="430" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="450" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="470" y="104" width="20" height="32" rx="3" fill="#c5b8cf" stroke="#181818" stroke-width="1"/>
+<rect x="490" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="510" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="530" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="550" y="104" width="20" height="32" rx="3" fill="#6f7f58" stroke="#181818" stroke-width="1"/>
+<rect x="570" y="104" width="20" height="32" rx="3" fill="#4f5b3e" stroke="#181818" stroke-width="1"/>
+<rect x="590" y="104" width="20" height="32" rx="3" fill="#8d9170" stroke="#181818" stroke-width="1"/>
+<rect x="610" y="104" width="20" height="32" rx="3" fill="#3c4431" stroke="#181818" stroke-width="1"/>
+<rect x="630" y="104" width="20" height="32" rx="3" fill="#a3a07c" stroke="#181818" stroke-width="1"/>
+<rect x="650" y="104" width="20" height="32" rx="3" fill="#7a7a6a" stroke="#181818" stroke-width="1"/>
+<rect x="670" y="104" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="230" y="136" width="20" height="32" rx="3" fill="#4b6b4a" stroke="#181818" stroke-width="1"/>
+<rect x="250" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="270" y="136" width="20" height="32" rx="3" fill="#8f9b84" stroke="#181818" stroke-width="1"/>
+<rect x="290" y="136" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="310" y="136" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="330" y="136" width="20" height="32" rx="3" fill="#8f9b84" stroke="#181818" stroke-width="1"/>
+<rect x="350" y="136" width="20" height="32" rx="3" fill="#8f9b84" stroke="#181818" stroke-width="1"/>
+<rect x="370" y="136" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="390" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="410" y="136" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="430" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="450" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="470" y="136" width="20" height="32" rx="3" fill="#c5b8cf" stroke="#181818" stroke-width="1"/>
+<rect x="490" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="510" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="530" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="550" y="136" width="20" height="32" rx="3" fill="#6f7f58" stroke="#181818" stroke-width="1"/>
+<rect x="570" y="136" width="20" height="32" rx="3" fill="#4f5b3e" stroke="#181818" stroke-width="1"/>
+<rect x="590" y="136" width="20" height="32" rx="3" fill="#8d9170" stroke="#181818" stroke-width="1"/>
+<rect x="610" y="136" width="20" height="32" rx="3" fill="#3c4431" stroke="#181818" stroke-width="1"/>
+<rect x="630" y="136" width="20" height="32" rx="3" fill="#a3a07c" stroke="#181818" stroke-width="1"/>
+<rect x="650" y="136" width="20" height="32" rx="3" fill="#7a7a6a" stroke="#181818" stroke-width="1"/>
+<rect x="670" y="136" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="230" y="168" width="20" height="32" rx="3" fill="#51606e" stroke="#181818" stroke-width="1"/>
+<rect x="250" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="270" y="168" width="20" height="32" rx="3" fill="#9aa4ad" stroke="#181818" stroke-width="1"/>
+<rect x="290" y="168" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="310" y="168" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="330" y="168" width="20" height="32" rx="3" fill="#9aa4ad" stroke="#181818" stroke-width="1"/>
+<rect x="350" y="168" width="20" height="32" rx="3" fill="#9aa4ad" stroke="#181818" stroke-width="1"/>
+<rect x="370" y="168" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="390" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="410" y="168" width="20" height="32" rx="3" fill="#57534b" stroke="#181818" stroke-width="1"/>
+<rect x="430" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="450" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="470" y="168" width="20" height="32" rx="3" fill="#c5b8cf" stroke="#181818" stroke-width="1"/>
+<rect x="490" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="510" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="530" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="550" y="168" width="20" height="32" rx="3" fill="#6f7f58" stroke="#181818" stroke-width="1"/>
+<rect x="570" y="168" width="20" height="32" rx="3" fill="#4f5b3e" stroke="#181818" stroke-width="1"/>
+<rect x="590" y="168" width="20" height="32" rx="3" fill="#8d9170" stroke="#181818" stroke-width="1"/>
+<rect x="610" y="168" width="20" height="32" rx="3" fill="#3c4431" stroke="#181818" stroke-width="1"/>
+<rect x="630" y="168" width="20" height="32" rx="3" fill="#a3a07c" stroke="#181818" stroke-width="1"/>
+<rect x="650" y="168" width="20" height="32" rx="3" fill="#7a7a6a" stroke="#181818" stroke-width="1"/>
+<rect x="670" y="168" width="20" height="32" rx="3" fill="#34322d" stroke="#181818" stroke-width="1"/>
+<rect x="230" y="104" width="460" height="32" rx="3" fill="none" stroke="#ffe710" stroke-width="3"/>
+<polyline points="144,120 228,120" fill="none" stroke="#ffe710" stroke-width="2"/>
+<polygon points="228,120 219,115 219,125" fill="#ffe710"/>
+<path d="M232 206 v6 H248 v-6" fill="none" stroke="#b5b5b5" stroke-width="1.5"/>
+<path d="M240.0 212 V243" stroke="#b5b5b5" stroke-width="1"/>
+<text x="228" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ededed" text-anchor="start">main colour</text>
+<path d="M272 206 v6 H368 v-6" fill="none" stroke="#b5b5b5" stroke-width="1.5"/>
+<text x="320.0" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ededed" text-anchor="middle">wear colours, drivers</text>
+<path d="M372 206 v6 H448 v-6" fill="none" stroke="#b5b5b5" stroke-width="1.5"/>
+<path d="M410.0 212 V243" stroke="#b5b5b5" stroke-width="1"/>
+<text x="410.0" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ededed" text-anchor="middle">metal, roughness</text>
+<path d="M472 206 v6 H548 v-6" fill="none" stroke="#b5b5b5" stroke-width="1.5"/>
+<text x="510.0" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ededed" text-anchor="middle">cloth, glow, sheen</text>
+<path d="M552 206 v6 H668 v-6" fill="none" stroke="#b5b5b5" stroke-width="1.5"/>
+<text x="610.0" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ededed" text-anchor="middle">camo</text>
+</svg>

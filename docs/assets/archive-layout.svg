@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">Layout of an archive</title><desc id="d">The main file holds a header, type records, file records and main parts. Each file record points to a main part, a stream part and a GPU part, which sit in three separate files.</desc>
+<rect width="720" height="300" rx="6" fill="#181818"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="start">Main file (no ending)</text>
+<rect x="24" y="46" width="250" height="34" rx="3" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="68.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Header</text>
+<text x="262" y="68.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end">72 bytes</text>
+<rect x="24" y="80" width="250" height="34" rx="3" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="102.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Type records</text>
+<text x="262" y="102.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end">32 bytes each</text>
+<rect x="24" y="114" width="250" height="50" rx="3" fill="#4a4310" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="144.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="start">File records</text>
+<text x="262" y="144.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end">80 bytes each</text>
+<rect x="24" y="164" width="250" height="112" rx="3" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/>
+<text x="36" y="225.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start"></text>
+<text x="262" y="225.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end"></text>
+<text x="440" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="start">Stream file (.stream)</text>
+<rect x="440" y="46" width="256" height="84" rx="3" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/>
+<text x="452" y="93" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Stream parts</text>
+<text x="684" y="93" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end">large textures, sound</text>
+<text x="440" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="start">GPU file (.gpu_resources)</text>
+<rect x="440" y="168" width="256" height="84" rx="3" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/>
+<text x="452" y="215" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">GPU parts</text>
+<text x="684" y="215" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#b5b5b5" text-anchor="end">vertices, shader code</text>
+<text x="36" y="186" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Main parts</text>
+<rect x="24" y="196" width="250" height="30" rx="3" fill="#3a350f" stroke="#ffe710" stroke-width="1"/>
+<text x="36" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">one file, main part</text>
+<polyline points="274,130 360,130 360,88 440,88" fill="none" stroke="#ffe710" stroke-width="2"/>
+<polygon points="440,88 431,83 431,93" fill="#ffe710"/>
+<polyline points="274,139 360,139 360,210 440,210" fill="none" stroke="#ffe710" stroke-width="2"/>
+<polygon points="440,210 431,205 431,215" fill="#ffe710"/>
+<polyline points="274,148 300,148 300,211 276,211" fill="none" stroke="#ffe710" stroke-width="2"/>
+<polygon points="276,211 285,206 285,216" fill="#ffe710"/>
+</svg>

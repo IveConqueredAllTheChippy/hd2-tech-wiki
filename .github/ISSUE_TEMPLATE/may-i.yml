@@ -1,0 +1,8 @@
+name: May I write about this?
+description: Ask before posting. Name the subject only, not the details.
+title: "May I: "
+body:
+  - type: input
+    id: subject
+    attributes: { label: "Which subject, in a few general words?" }
+    validations: { required: true }

@@ -1,0 +1,292 @@
+{
+ "about": "Word rules for wikicheck.py. Restricted names are stored as the first 12 hex digits of the SHA-256 of the lower-case name without spaces.",
+ "terms": [
+  {
+   "rule": "anti-cheat",
+   "find": "anti[\\s_-]?cheat",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "easy\\s?anti",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "game\\s?guard",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "nprotect",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "battl\\s?eye",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "denuvo",
+   "say": "Nothing about anti-cheat, in any form."
+  },
+  {
+   "rule": "anti-cheat",
+   "find": "\\bEAC\\b",
+   "say": "Nothing about anti-cheat, in any form.",
+   "any_case": false
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bdll[\\s_-]?inject",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\binject(or|ion|ed|ing)\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bhook(ed|ing|s)?\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "minhook|\\bdetours\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "cheat\\s?engine",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "(read|write)processmemory",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bprocess memory\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bmemory address(es)?\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bbypass",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bvtable\\b",
+   "say": "Nothing that changes or reads the game while it runs."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bRVAs?\\b",
+   "say": "Memory addresses of the program do not belong here.",
+   "any_case": false
+  },
+  {
+   "rule": "running-game",
+   "find": "\\b0x14[0-9a-f]{7}\\b",
+   "say": "Memory addresses of the program do not belong here."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\b0x0*7ff[0-9a-f]{9}\\b",
+   "say": "Memory addresses of the program do not belong here."
+  },
+  {
+   "rule": "running-game",
+   "find": "\\bgame(_prof|_dev)?\\.dll\\b",
+   "say": "Memory addresses of the program do not belong here."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\bsealed\\b",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\b(de|en)crypt",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\bdl_bin\\b",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\bnacl\\b|\\blibsodium\\b|crypto_box|curve25519|xsalsa|chacha20",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\b(table|private|secret|game|master|aes)[\\s_-]keys?\\b",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\bkey\\s?files?\\b",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "protected-data",
+   "find": "\\btypelib\\b",
+   "say": "Nothing about protected data or keys."
+  },
+  {
+   "rule": "servers",
+   "find": "thehelldiversgame\\.com",
+   "say": "No game server addresses, sign-in or tokens."
+  },
+  {
+   "rule": "servers",
+   "find": "\\bplayfab",
+   "say": "No game server addresses, sign-in or tokens."
+  },
+  {
+   "rule": "servers",
+   "find": "\\b(auth|bearer|access|refresh|session)[\\s_-]?(token|ticket)s?\\b",
+   "say": "No game server addresses, sign-in or tokens."
+  },
+  {
+   "rule": "servers",
+   "find": "\\bprivate server",
+   "say": "No game server addresses, sign-in or tokens."
+  },
+  {
+   "rule": "private",
+   "find": "[a-z]:[\\\\/]+users[\\\\/]",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "(?<![\\w.])/(home|root|mnt|tmp|Users)/\\w",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "\\b(10\\.\\d{1,3}|192\\.168|172\\.(1[6-9]|2\\d|3[01]))\\.\\d{1,3}\\.\\d{1,3}\\b",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "claude\\.ai/",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "discord(app)?\\.(com/(channels|invite)|gg)/",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "(?<![\\w.])(?<!steam_community_announcements/)\\d{17,20}(?![\\w.])",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "\\b[\\w.+-]+@(?!users\\.noreply\\.github\\.com\\b|noreply\\.github\\.com\\b)[\\w-]+(\\.[\\w-]+)*\\.[a-z]{2,}\\b(?<!noreply@anthropic\\.com)(?<!noreply@github\\.com)",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "\\b(steamid|userdata)[\\s\\\\/=:]*\\d{6,}",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "private",
+   "find": "\\bgh[pousr]_[a-z0-9]{20,}|github_pat_",
+   "say": "Looks like a private path, address or account."
+  },
+  {
+   "rule": "internal",
+   "find": "\\bROBO-\\d+",
+   "say": "An internal work number or place."
+  },
+  {
+   "rule": "internal",
+   "find": "\\bFORK[\\s-]\\d{2,}",
+   "say": "An internal work number or place."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\.?\\bpdbs?\\b",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\bdecompil",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\bdisassembl",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\bghidra\\b|\\bida pro\\b|\\bx64dbg\\b",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\bsave[\\s_-]?files?\\b",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "held-topic",
+   "find": "\\bdebug symbols?\\b",
+   "say": "This subject is not published here, or not yet. Ask first."
+  },
+  {
+   "rule": "unreleased",
+   "find": "\\bleak(s|ed|ing)?\\b",
+   "say": "No leaks or unreleased content."
+  },
+  {
+   "rule": "unreleased",
+   "find": "\\bunreleased\\b",
+   "say": "No leaks or unreleased content."
+  },
+  {
+   "rule": "unreleased",
+   "find": "\\bupcoming\\b",
+   "say": "No leaks or unreleased content."
+  },
+  {
+   "rule": "unreleased",
+   "find": "\\bdatamin",
+   "say": "No leaks or unreleased content."
+  }
+ ],
+ "restricted_names_sha256_12": [
+  "79d51394bd7e",
+  "8f9839fd5505",
+  "9f5a1db4cd94",
+  "c94f25d9297b"
+ ],
+ "fonts_sha256_24": [
+  "6e77dccc09c99bfe5334e3f5",
+  "2578008aaf7ae67df619f0da"
+ ],
+ "pinned_files": [
+  "docs/contribute/closed-topics.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/ISSUE_TEMPLATE/know.yml",
+  "tools/wikicheck/rules.json",
+  "tools/wikicheck/wikicheck.py",
+  "tools/wikicheck/test_wikicheck.py"
+ ]
+}
