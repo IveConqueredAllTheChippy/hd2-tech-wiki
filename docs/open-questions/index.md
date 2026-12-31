@@ -4,7 +4,7 @@ description: "What nobody here has solved yet, and where to start."
 type: question
 confidence: unknown
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 sources:
   - "Collected from the Not known part of every page"
 ---
@@ -22,7 +22,7 @@ sources:
 | Type | Open question |
 | How sure | [Not solved](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -49,19 +49,19 @@ If you can answer one of these, or show that a claim here is wrong, please [send
 
 | Question | Page |
 |---|---|
-| How are the children of a compound collision shape placed? | [Collision shapes](../formats/physics.md) |
 | What do the unnamed vertex channels hold? | [Vertices and indices](../formats/mesh-data.md) |
 | What are the second fine layer and the lens cut-out in the colour tables? | [Colour tables](../rendering/colour-tables.md) |
 | What controls stitching on capes? | [Capes](../rendering/capes.md) |
 | What changed in Bink 2 revision `n`? | [Bink video](../formats/bink.md) |
 | What are the twenty unknown bytes in an archive header? | [Patch files](../concepts/patch-files.md) |
-| What is the fixed block in every level header for? | [Levels](../formats/level.md) |
 | What does the new distance in an effect header do? | [Particle effects](../formats/particles.md) |
-| What is inside constraints and inverse kinematics setups? | [State machines](../formats/state-machine.md) |
+| Do the springy bones of a worn part work in the live game? | [Helmets and other worn parts](../concepts/worn-parts.md) |
 | Which attack entry does each launcher of the War Strider use? | [Enemy attack numbers](../concepts/enemy-numbers.md) |
 | Do blasts, armour and knockback still work as in August 2023? | [Explosions, cover and armour](../concepts/explosions-and-armour.md) |
 | How does the game draw the zones and paths of a mission? | [Mission maps](../concepts/mission-maps.md) |
-| When does a ragdoll switch its profile? | [Ragdolls](../formats/ragdoll.md) |
+| How does the game pick a street plan, and how big do colony towns get? | [Cities, factories and colony towns](../concepts/cities-and-colonies.md) |
+| Which general event does a voice line send, `0x3E52F5C0`? | [Helmets and other worn parts](../concepts/worn-parts.md#voice-lines-move-the-body) |
+| Are light, fog and water still drawn as in August 2023? | [Light](../rendering/light-and-frame.md), [Fog and water](../rendering/fog-and-water.md) |
 
 ## Things a screenshot could settle
 
@@ -71,6 +71,8 @@ These need no code, only a picture from normal play next to a render of the same
 - An armour with camo, next to its rebuilt material.
 - A particle effect such as an explosion, next to a viewer's version.
 - A mossy rock, or a bug rock with golden veins. It decides [how rock colours are stored](../rendering/world.md#not-known).
+- A Super Earth city from above, next to [its street plan](../concepts/cities-and-colonies.md#the-street-plan). The same for a colony town, to see how big it is.
+- The edge of a lamp's light on a plain wall, next to [the falloff formula](../rendering/light-and-frame.md#lamps).
 - A mission seen from above, next to a sample map of the same kind. See [How a mission map is built](../concepts/mission-maps.md).
 
 ## Things a quick test in play could settle

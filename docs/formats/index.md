@@ -4,7 +4,7 @@ description: "Which file types are documented and how well."
 type: index
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 sources:
   - "Every linked page lists its own"
 ---
@@ -76,6 +76,7 @@ A build holds about 84,000 files in 47 types. The file type is stored as the ful
 | `camera_shake` | Shake curves | [Camera shake](camera-shake.md) |
 | `font`, `texture_atlas`, `xaml` | Interface | [Fonts](font.md), [Atlases](texture-atlas.md), [Menus](xaml.md) |
 | `wwise_bank`, `wwise_stream` | Sound | [Wwise audio](wwise.md), [Sound events](sound-events.md) |
+| `lua` | A few engine scripts | [Lua in the engine](../concepts/lua.md) |
 | `bk2` | Video | [Bink video](bink.md) |
 | `hash_lookup`, `wwise_metadata` and others | Lookup lists | [Small helper tables](small-tables.md) |
 

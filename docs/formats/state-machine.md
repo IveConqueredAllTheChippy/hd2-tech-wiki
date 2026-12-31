@@ -4,13 +4,14 @@ description: "The file that decides which clip plays, when, and how clips blend.
 type: format
 confidence: partly
 builds: "2026-12-08, 2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/guard-dog.svg
 sources:
   - "Layout: [Filediver, stingray/state_machine](https://github.com/xypwn/filediver/blob/master/stingray/state_machine/state_machine.go)"
   - "Read test: all 470 state machines of build 2026-12-08 export"
   - "The field tables: first worked out on an older build, then used to read all 470 state machines of build 2026-12-10"
   - "Ideas: public Autodesk Stingray documentation on animation controllers"
+  - "Constraints, inverse kinematics and springy bones: read from the August 2023 build and checked on its 278 state machines"
 ---
 # State machines
 
@@ -26,7 +27,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-08<br>2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -91,9 +92,11 @@ The header is `0x50` bytes, all u32:
 | `0x50`, `0x58`, `0x60` | Formulas: all, start of each clip's weight, speed |
 | `0x64`, `0x68` | Parts of the pose it writes: 1 position, 2 rotation, 4 scale. First for the root bone, then for the others |
 | `0x6C` | Bone mask |
+| `0x70`, `0x74` | Constraints it uses: count, offset |
 | `0x78` | Variable for kind 3 |
 | `0x80`, `0x84` | Ragdoll setup, ragdoll profile |
 | `0x88`, `0x90` | Springy bones, inverse kinematics |
+| `0x98`, `0x9C` | Strength of the inverse kinematics over time. Not used in any file looked at |
 
 !!! warning "Most states ignore scale"
     A clip can hold scale keys that the game never uses. Of 11,148 states, 10,946 write position and rotation, 194 write scale too, 7 only rotation, and 1 rotation and scale. An exporter should follow `0x68`. The root value is 0 in all of them.
@@ -118,10 +121,60 @@ An event's entry gives a target state, a blend time and how the two clips line u
 
 Weights are small programs written as a list of 32-bit numbers. Ordinary floats are constants. Special values that are not valid numbers mark a function, a variable or the end: `0x7F800000`, `0x7F900000` and `0x7FA00000`. They run on a stack, last in, first out.
 
+## Constraints
+
+A constraint block is a count, offsets, then records. A size of 4 means empty, which most files are. All records seen are **aims**, `0xB8` bytes: they turn the bones of a mask so that the line from each to the tip bone points at the target. One record spreads the turn over a whole chain.
+
+| Offset | Aim record |
+|---|---|
+| `0x00` | Kind, 1 = aim. Kind 0 pulls bones to the target and is not used |
+| `0x04`, `0x08`, `0x0C` | Bone mask, target, tip bone |
+| `0x10`, `0x14` | Bone to measure from (-1 = none), least distance in metres |
+| `0x18`, `0x1C`, `0x20` | Fade when the target is too near: on, step for each frame, lowest strength |
+| `0x25` to `0x27` | Three switches that limit the turn to some axes |
+| `0xB4` | Strength |
+
+The rest is leftover data without meaning. Copy it.
+
+## Inverse kinematics
+
+Only a few machines have it. It runs after blending. The first u32 is the kind, `0x08` the name, such as `left_front_leg`, and `0x0C` the last [detail level](bones.md#detail-levels) where it still runs.
+
+| Kind | For | Main fields |
+|---|---|---|
+| 0 | A foot on the ground | Bones `0x12` hip, `0x14` knee, `0x16` ankle. Knee axis `0x18`, toe offset `0x24`, ankle height `0x34` and `0x38`, ray length up `0x60` and down `0x64`, collision filter `0x68` |
+| 1 | An arm of two joints that reaches a target | Bones `0x10`, `0x12`, `0x14`, twist bones `0x16`, `0x18`, hinge axis `0x1C`, end offset `0x3C`, end rotation `0x48` |
+| 2, 3 | Three joints, a long chain | Not used in any file looked at |
+
+## Springy bones
+
+Straps, ropes and antennas. They run in every state that lists them, even one without a clip. A record has `0x38` bytes:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| `0x00` | u32 | Bone |
+| `0x04` | f32 | Length in metres |
+| `0x08` | f32 | Gravity |
+| `0x0C` | f32 | Damping: share of the speed lost in a second |
+| `0x10` | f32 | Stiffness |
+| `0x14` | f32 | Limit angle in radians |
+| `0x18` | f32 | Wind |
+| `0x1C` | f32 × 3 | Direction of the limit |
+| `0x28` | u32 | Name |
+| `0x30` | u32 | 0 free, 1 cone, 2 half cone, 3 hinge |
+
+```text
+pull down = gravity × length × (2 - how vertical it hangs)
+pull back = stiffness × angle
+speed     = speed × (1 - damping × frame time)
+```
+
+It works on positions in the world, so walking and landing drive it. The swing is about `sqrt(stiffness / length) / 6.28` per second. For soft parts a start with no gravity, length 1, stiffness 150 and damping 5 should be close. That follows from the formula and was not tried in the game.
+
 ## Not known
 
-- The inside of constraints, inverse kinematics and ragdoll setups. Constraint records also hold leftover bytes that mean nothing.
-- Which numbers of a springy bone are gravity, stiffness and damping.
+- Which of the three switches in an aim record is which axis.
+- The seven gains at the end of a foot record.
 
 <!-- page-foot:start -->
 ## Sources
@@ -130,6 +183,7 @@ Weights are small programs written as a list of 32-bit numbers. Ordinary floats 
 2. Read test: all 470 state machines of build 2026-12-08 export
 3. The field tables: first worked out on an older build, then used to read all 470 state machines of build 2026-12-10
 4. Ideas: public Autodesk Stingray documentation on animation controllers
+5. Constraints, inverse kinematics and springy bones: read from the August 2023 build and checked on its 278 state machines
 
 <div class="navbox" markdown>
 

@@ -4,7 +4,7 @@ description: "Why planets preview wrong: their colour is mixed from data maps."
 type: concept
 confidence: partly
 builds: "2024-02-08, 2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: pictures/planet.jpg
 sources:
   - "Shader read from build 2024-02-08, textures and settings from 2026-12-10"
@@ -25,7 +25,7 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2024-02-08<br>2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -57,6 +57,12 @@ Planet spheres show up olive, violet or flat blue in most viewers. That is not a
 - **A small colour strip** that turns the result into colour.
 
 A viewer that falls back to "show the first texture" picks `basemap_lowlands`, which is data. That explains the odd colours.
+
+## Clouds and haze
+
+- The real planet outside the ship has one layer of clouds. Its cover is a mask, roughened by three sizes of noise and cut by `cloud_amount`. The clouds cast a shadow.
+- Haze lies in low places.
+- City lights always burn. Clouds and the shore hide them.
 
 ## Map projection
 
@@ -95,7 +101,7 @@ The poles show sea with a ragged white coast, even on planets without a continen
 
 | | |
 |---|---|
-|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · **Planets** · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
+|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Light, exposure and the frame](../rendering/light-and-frame.md) · [Fog and water](../rendering/fog-and-water.md) · **Planets** · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
 
 </div>
 <!-- page-foot:end -->

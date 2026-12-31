@@ -4,7 +4,7 @@ description: "Mistakes that already cost somebody a day."
 type: concept
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/minefield.svg
 sources:
   - "Each one was met while building or checking the tools behind this site"
@@ -23,7 +23,7 @@ sources:
 | Type | Concept |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -75,6 +75,18 @@ They are masks. A viewer that multiplies them with the picture gets black plants
 
 glTF treats a material as fully metallic unless it says otherwise. If a game material has no metal picture, write metallic 0. Wetness is not metal either: it belongs in the specular level.
 
+### A head that vanishes in the armoury
+
+Menus need their own version of a shader. If a material's shader has none, the part is not drawn there. See [Shaders for menus](worn-parts.md#shaders-for-menus).
+
+### Joints that freeze far away
+
+Bones at the end of the list stop moving at a distance. See [Detail levels](../formats/bones.md#detail-levels).
+
+### Collision shapes that are scaled twice
+
+A compound's points already have the scale that its record repeats. See [Shape](../formats/physics.md#shape).
+
 ### Smooth filtering on a colour table
 
 Tables must be read pixel by pixel. Smoothing blends neighbouring slots, and the damage is subtle enough to miss.
@@ -116,7 +128,7 @@ With enough guesses, a wrong name will hit a real hash. Short hashes are only 32
 
 | | |
 |---|---|
-|  | [Patch files](../concepts/patch-files.md) · [Layers and biome tags](../concepts/level-layers.md) · [Intact, wrecked and helper meshes](../concepts/mesh-roles.md) · [The Super Destroyer](../concepts/super-destroyer.md) · [Loading a level in Blender](../concepts/level-in-blender.md) · [Editing a level safely](../concepts/editing-levels.md) · [How clips are played](../concepts/playback.md) · [Mission maps](../concepts/mission-maps.md) · [Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md) · [Explosions, cover and armour](../concepts/explosions-and-armour.md) · [Weapon and stratagem numbers](../concepts/weapon-numbers.md) · [Enemy attack numbers](../concepts/enemy-numbers.md) · [How names are found](../concepts/finding-names.md) · **Traps for tool writers** |
+|  | [Patch files](../concepts/patch-files.md) · [Layers and biome tags](../concepts/level-layers.md) · [Intact, wrecked and helper meshes](../concepts/mesh-roles.md) · [The Super Destroyer](../concepts/super-destroyer.md) · [Loading a level in Blender](../concepts/level-in-blender.md) · [Editing a level safely](../concepts/editing-levels.md) · [How clips are played](../concepts/playback.md) · [Mission maps](../concepts/mission-maps.md) · [Cities, factories and colony towns](../concepts/cities-and-colonies.md) · [Helmets and other worn parts](../concepts/worn-parts.md) · [Lua in the engine](../concepts/lua.md) · [Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md) · [Explosions, cover and armour](../concepts/explosions-and-armour.md) · [Weapon and stratagem numbers](../concepts/weapon-numbers.md) · [Enemy attack numbers](../concepts/enemy-numbers.md) · [How names are found](../concepts/finding-names.md) · **Traps for tool writers** |
 
 </div>
 <!-- page-foot:end -->

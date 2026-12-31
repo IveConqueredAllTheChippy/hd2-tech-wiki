@@ -4,7 +4,7 @@ description: "The frame recipe, light settings and shader groups the engine read
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/modules.svg
 sources:
   - "Own reading of the three `render_config` files, 33 shader groups and light settings of an older build, every byte accounted for"
@@ -25,7 +25,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -51,6 +51,8 @@ A readable config file. The one called `rendering/renderer` is the whole frame r
 | Render targets with formats and sizes | 243 |
 | Layer lists, which set the drawing order | 43 |
 | Viewports | 42 |
+
+What the frame does step by step is on [Light, exposure and the frame](../rendering/light-and-frame.md) and [Fog and water](../rendering/fog-and-water.md).
 
 It also holds the quality presets and every full-screen pass with its shader, inputs and outputs. A [material](material.md#the-graphics-part) lists the renderer setups it works with. If the running one is not in that list, the material is skipped.
 

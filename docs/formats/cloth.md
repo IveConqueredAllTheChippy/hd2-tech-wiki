@@ -4,7 +4,7 @@ description: "Capes and flags are simulated by Havok cloth. The files describe t
 type: format
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: pictures/cape.jpg
 sources:
   - "Own reader: all three cloth files of build 2026-12-10, and four of an older build. No triangle points past the last point"
@@ -23,7 +23,7 @@ sources:
 | Type | File format |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -75,10 +75,15 @@ These are the numbers of the most detailed version. A cape has six versions: thr
 
 The body is 16 to 20 capsules plus a convex chest and head, each tied to a named bone. Capes also collide with the knife and the sample pouch. The flag collides with nothing.
 
+## Which armour uses which
+
+An armour kit names its cape model. Nearly all heavy armours use `shock_trooper_cape`, the others `medium_cape`. Behind the upper back the body shapes of the heavy one reach 3 to 4 cm further out.
+
 ## For tool writers
 
 - Moving only the visible cape leaves the simulated one, and its collisions, where they were.
 - Capsule sizes and bones are readable, so a tool can warn when a bigger chest or backpack would poke through the cape.
+- Numbers can be changed in place, without writing a new cloth: `radius` in the particle data is how far a point keeps from the body, and `maximumDistance` in the range limits is how far it may go near the shoulders. Not tried in the game yet.
 - The setup that Havok's own cloth editor works from is still in every file. Making a new cloth still needs a tool that can write Havok cloth.
 
 <!-- page-foot:start -->

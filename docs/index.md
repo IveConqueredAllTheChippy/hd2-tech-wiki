@@ -45,7 +45,7 @@ How Helldivers 2 stores its models, materials, levels, physics, sound and menus.
 [![](assets/pictures/walker.jpg) Materials](formats/material.md){ .tile }
 [![](assets/pictures/cape.jpg) Capes](rendering/capes.md){ .tile }
 [![](assets/pictures/planet.jpg) Planets](rendering/planets.md){ .tile }
-[![](assets/pictures/shield.jpg) Skies and shields](rendering/skies-and-shields.md){ .tile }
+[![](assets/pictures/city.jpg) Cities and colonies](concepts/cities-and-colonies.md){ .tile }
 [![](assets/pictures/eagle-bay.jpg) Super Destroyer](concepts/super-destroyer.md){ .tile }
 [![](assets/icons/tesla-tower.svg) Wwise audio](formats/wwise.md){ .tile }
 [![](assets/icons/jump-pack.svg) Animations](formats/animation.md){ .tile }

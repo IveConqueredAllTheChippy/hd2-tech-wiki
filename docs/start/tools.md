@@ -4,7 +4,7 @@ description: "Open tools for reading and changing Helldivers 2 files, and what e
 type: index
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/engineering.svg
 sources:
   - "The projects' own repositories"
@@ -36,7 +36,7 @@ How it is done: [How names are found](../concepts/finding-names.md).
 
 | Tool | Good at |
 |---|---|
-| [HD2SDK Community Edition](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition) | The usual Blender add-on for importing, changing and patching models and materials |
+| [HD2SDK Community Edition](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition) | The usual Blender add-on for importing, changing and patching models and materials. [Our fork](https://github.com/IveConqueredAllTheChippy/HD2SDK-CommunityEdition) carries fixes that we offer back |
 | [Norftech Edition Tools](https://github.com/IveConqueredAllTheChippy/Norftech-Edition-Tools-BFD) | A Blender add-on built around browsing and importing game assets |
 | [Norftech HD2 Patch Exporter](https://github.com/IveConqueredAllTheChippy/Norftech-HD2-Patch-Exporter) | Copies chosen files, with everything they depend on, into a patch file |
 

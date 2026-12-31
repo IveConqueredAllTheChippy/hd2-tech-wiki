@@ -4,11 +4,12 @@ description: "Which nodes animations drive, in which order, and how many at each
 type: format
 confidence: partly
 builds: "2024-02-08 to 2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/vehicle-parts.svg
 sources:
   - "Layout: [Filediver, stingray/bones/bones.go](https://github.com/xypwn/filediver/blob/master/stingray/bones/bones.go)"
   - "Slot clash and bone counts: own measurement across archived builds"
+  - "Detail levels: read from the August 2023 build and checked on its 450 files"
 ---
 # Bones
 
@@ -24,12 +25,21 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2024-02-08 to 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
 
 A `bones` file lists the nodes that animation clips can move. A clip says "track 12", and entry 12 in this list says which node that is.
+
+<!-- contents:start -->
+<details class="contents" open markdown>
+<summary>Contents</summary>
+
+[TOC]
+
+</details>
+<!-- contents:end -->
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -41,6 +51,16 @@ A `bones` file lists the nodes that animation clips can move. A clip says "track
 | then | | The same names as text, each ending with a zero byte |
 
 The text makes these files a good source of [names](hashes.md). Bones are ordered so that a distant model only needs the first ones. The Bile Titan goes from 71 moving bones down to 68, 67, 61, 48 and 39 in an older build.
+
+## Detail levels
+
+- The limits are sizes on the screen as an angle: width of the unit divided by its distance. Nearly all files use 0.25, 0.15, 0.07, 0.04, 0.02 and 0.01.
+- A unit out of view gets the last level.
+- Bones past the count are **not moved at all**. They keep their last pose. They do not go back to the rest pose.
+- Bone 0 is the root and is left out when the pose is written. So are bones without a node of the same name.
+
+!!! warning "Adding your own bones"
+    Bones added at the end of the list are the first to freeze, at a distance or off screen. Give all levels the same count, or set the limits to 0.
 
 ## Things to know
 
@@ -57,6 +77,7 @@ On 2026-12-08 the player's list went from 90 to 91 bones. A new `attach_utility_
 
 1. Layout: [Filediver, stingray/bones/bones.go](https://github.com/xypwn/filediver/blob/master/stingray/bones/bones.go)
 2. Slot clash and bone counts: own measurement across archived builds
+3. Detail levels: read from the August 2023 build and checked on its 450 files
 
 <div class="navbox" markdown>
 

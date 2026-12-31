@@ -4,12 +4,13 @@ description: "The model file: header, skeleton, mesh list, material slots, light
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/exosuit.svg
 sources:
   - "Layout: [Filediver, stingray/unit/unit.go](https://github.com/xypwn/filediver/blob/master/stingray/unit/unit.go)"
   - "Named values: read from all 8,138 units of build 2026-12-10 without an error, 3,301 have some"
   - "Visibility groups and hidden meshes: own check on 681 units of build 2026-12-10"
+  - "Mesh flags `0x100`, `0x80`, `0x20` and the list at `0x54`: read from the August 2023 build. The files of 2026-12-10 agree with them"
 ---
 # Units
 
@@ -25,7 +26,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -58,6 +59,7 @@ A `unit` is a model: a tree of named nodes, a list of meshes hung on those nodes
 | `0x44`, `0x48` | u32 | Offsets of a whole [animation](animation.md) inside the unit and its bone groups. Rare |
 | `0x4C` | u32 | Offset of the named values, see below |
 | `0x50` | u32 | Offset of the visibility groups |
+| `0x54` | u32 | Offset of the joints that can be cut off, see below |
 | `0x58` | u32 | Offset of the skeleton maps |
 | `0x5C` | u32 | Offset of the vertex layouts |
 | `0x60` | u32 | Offset of the hidden-at-spawn mask |
@@ -84,7 +86,19 @@ An offset of 0 means the unit has no such list. The rest of the header is not na
 
 A group is one draw call, 24 bytes: material slot, first vertex, number of vertices, first index, number of indices, group number. All are u32.
 
-**Flags** are bits. `0x1` = visible and `0x2` = casts a shadow. `0x100` marks a mesh that only hides things behind it. `0x8` is probably used when deciding what is off screen. `0x4` and `0x80` are unknown. The way they are set has shifted between builds, so do not rely on flags alone.
+**Flags** are bits:
+
+| Bit | Meaning |
+|---|---|
+| `0x1` | Drawn in the normal view. This bit alone says if a mesh is visible |
+| `0x2` | Drawn in shadow maps |
+| `0x20` | A shadow mesh that ordinary shadow passes skip. Rare |
+| `0x80` | Drawn for bounce light and reflections. Rocks, debris, planes |
+| `0x100` | Tramples grass, snow and ground, and stirs the wind. Body shapes such as `torso_culling` |
+| `0x4`, `0x8` | Stored, but nothing was found that reads them |
+
+!!! warning "Corrected on 2026-12-31"
+    This page used to say that `0x100` marks a mesh that only hides things behind it. That was wrong, and the word "culling" in the mesh names is misleading.
 
 ## Hidden at spawn
 
@@ -99,6 +113,10 @@ The list at `0x50` names sets of meshes the game can switch together, such as `w
 Check: all 2,510 mesh numbers in 400 units are in range.
 
 See [Intact, wrecked and helper meshes](../concepts/mesh-roles.md) for how to choose what to draw.
+
+## Joints that can be cut off
+
+The list at `0x54` is a count, then 12 bytes per joint: its name (short hash), 0, and a number 0, 2 or 4. The game keeps one switch per entry and uses it when a limb is lost. The joint is hidden and foot placement stops on that leg. 33 units have the list on 2026-12-10. The meaning of the last number is not known.
 
 ## Named values
 
@@ -132,7 +150,7 @@ The list at `0x70` maps a slot name (short hash) to a material (full hash). Mesh
 
 ## Not known
 
-- Header fields not listed above, and the exact meaning of mesh flags `0x4`, `0x8` and `0x80` on current builds.
+- Header fields not listed above, and the exact meaning of mesh flags `0x4` and `0x8`.
 - Two of the vertex streams some units carry. They may be extra colour or UV data.
 
 <!-- page-foot:start -->
@@ -141,6 +159,7 @@ The list at `0x70` maps a slot name (short hash) to a material (full hash). Mesh
 1. Layout: [Filediver, stingray/unit/unit.go](https://github.com/xypwn/filediver/blob/master/stingray/unit/unit.go)
 2. Named values: read from all 8,138 units of build 2026-12-10 without an error, 3,301 have some
 3. Visibility groups and hidden meshes: own check on 681 units of build 2026-12-10
+4. Mesh flags `0x100`, `0x80`, `0x20` and the list at `0x54`: read from the August 2023 build. The files of 2026-12-10 agree with them
 
 <div class="navbox" markdown>
 

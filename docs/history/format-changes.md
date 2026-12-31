@@ -4,7 +4,7 @@ description: "The updates that broke tools, and what changed in the files."
 type: format
 confidence: partly
 builds: "2024-02-08 to 2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/warp-pack.svg
 sources:
   - "Comparison of saved builds with [Norftech-HD2-Archive](https://github.com/IveConqueredAllTheChippy/Norftech-HD2-Archive)"
@@ -24,7 +24,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2024-02-08 to 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -37,6 +37,7 @@ Only changes somebody has checked are listed. For the official notes of each bui
 | 2026-01-22 | The slim install: `bundles.NN.nxa` files | Readers of plain archives find nothing. See [Slim bundles](../formats/bundles.md) |
 | 2026-03-17 | Videos from `bik` to `bk2` | Players for Bink 1 no longer work. See [Bink video](../formats/bink.md) |
 | 2026-04-28 | First XAML menus | See [Menus](../formats/xaml.md) |
+| 2026-10-20 | [Lua](../concepts/lua.md) from LuaJIT 2.1 to Lua 5.1 (kind 2 to kind 1), and the script `wwise_flow_callbacks` removed | Readers of compiled Lua need the other format |
 | 2026-12-08 | Player skeleton from 90 to 91 bones, new bone `attach_utility_slot`. 3,186 clips exported again | Animation mods made for 90 bones no longer fit |
 
 ## Changes without an exact build
@@ -47,6 +48,7 @@ Only changes somebody has checked are listed. For the official notes of each bui
 | [Material](../formats/material.md) version | 287 and 288 | 290, repeated shaders stored once |
 | [Particle effects](../formats/particles.md) | Version `0x68` before launch | `0x73`, longer header and some longer instructions |
 | Light record in a [level](../formats/level.md) | 96 bytes before launch | 112 bytes |
+| [City streets](../concepts/cities-and-colonies.md) | About 12 m wide, up to 2026-11-11 | 24 m with a planted strip, seen on 2026-12-10 |
 | Row in [geleta](../formats/placed-object-roles.md) | 52 bytes before launch | 68 bytes |
 | Many surface names | `ice` | Many end in `_gameplay` |
 

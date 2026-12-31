@@ -4,12 +4,13 @@ description: "How one animation clip is stored: tracks, packed values and keys."
 type: format
 confidence: partly
 builds: "2024-02-08 to 2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/jump-pack.svg
 sources:
   - "Layout: [Filediver, stingray/animation](https://github.com/xypwn/filediver/blob/master/stingray/animation/animation.go)"
   - "Double storage and float keys: own decoding of every clip in builds 2024-02-08, 2025-12-05 and 2026-12-08"
   - "All 11,286 clips of build 2026-12-10 read to their end marker. 3,859 exported clips of 7 units match the game's keys within 0.5 mm"
+  - "Order of the keys: found by writing the vehicle clips of three builds back. All values were kept, most files were the same byte for byte"
 ---
 # Animations
 
@@ -25,7 +26,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2024-02-08 to 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -93,6 +94,14 @@ Extended keys put a kind in the first 16 bits:
 
 Every kind but 3 is followed by a u32 (bone or name) and an f32 time. Readers that skip kind 7 lose whole clips.
 
+## The order of the keys
+
+A player reads the keys in one go, so each must come before it is needed. The rule, for a tool that writes clips:
+
+- A key comes when playback passes the key **two places before it** in the same track. The first two keys of a track come at once.
+- Sort by that time in whole milliseconds. Within the same millisecond: named moments, scales, rotations, positions, then by bone number.
+- Named moments at time 0 come first of all.
+
 ## Playing a clip
 
 - Look up tracks through the [bones](bones.md) file, not by node number.
@@ -121,6 +130,7 @@ C follows from the places of the child bones in both skeletons. The old diver sk
 1. Layout: [Filediver, stingray/animation](https://github.com/xypwn/filediver/blob/master/stingray/animation/animation.go)
 2. Double storage and float keys: own decoding of every clip in builds 2024-02-08, 2025-12-05 and 2026-12-08
 3. All 11,286 clips of build 2026-12-10 read to their end marker. 3,859 exported clips of 7 units match the game's keys within 0.5 mm
+4. Order of the keys: found by writing the vehicle clips of three builds back. All values were kept, most files were the same byte for byte
 
 <div class="navbox" markdown>
 
