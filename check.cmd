@@ -7,6 +7,7 @@ where py >nul 2>nul && set PY=py -3
 %PY% tools\pages.py --write || goto bad
 %PY% -m mkdocs --version >nul 2>nul || goto nobuild
 %PY% -m mkdocs build --strict || goto bad
+%PY% -I tools\link_preview.py site || goto bad
 echo.
 echo All good. Commit your change.
 pause
