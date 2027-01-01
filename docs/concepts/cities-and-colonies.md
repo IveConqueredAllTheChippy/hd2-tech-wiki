@@ -4,7 +4,7 @@ description: "Streets drawn by hand, buildings by chance: how built-up maps diff
 type: concept
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 picture: pictures/city.jpg
 sources:
   - "The street plans of build 2026-12-10, read twice by different people and compared"
@@ -26,7 +26,7 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-31 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -42,7 +42,7 @@ A Super Earth city is halfway between a hand-made level and a random one. **The 
 </details>
 <!-- contents:end -->
 
-<figure class="photo" markdown="span">![A few city blocks with towers, billboards and wide streets](../assets/pictures/city.jpg)<figcaption>City blocks made from the game's own plan and buildings with our tool. Not a screenshot of the game.</figcaption></figure>
+<figure class="photo" markdown="span">![A few city blocks with towers, billboards and wide streets](../assets/pictures/city.jpg)<figcaption>City blocks made from the game's own plan and buildings with Sample Mission in [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition). Not a screenshot of the game.</figcaption></figure>
 
 ## Five kinds of map
 
@@ -99,7 +99,7 @@ So two missions on the same plan share their streets but not their buildings.
 
 A town is a patch laid round a colony place. Everything in it stands on a **grid of 32 m tiles**.
 
-<figure class="photo" markdown="span">![A colony town from above, with houses, parked cars and marked roads](../assets/pictures/colony.jpg)<figcaption>A colony town made with our tool and drawn in Blender.</figcaption></figure>
+<figure class="photo" markdown="span">![A colony town from above, with houses, parked cars and marked roads](../assets/pictures/colony.jpg)<figcaption>A colony town made with Sample Mission and drawn in Blender.</figcaption></figure>
 
 | Piece | Size in metres | Goes where |
 |---|---|---|
@@ -118,7 +118,7 @@ A town is a patch laid round a colony place. Everything in it stands on a **grid
 **The outline** is tidied up with three steps. Holes are filled: an empty tile with 4 or more of its 8 neighbours filled is filled too, and a tile with fewer than 2 is dropped. Thin corridors of one tile are closed or removed. The edge is evened out. Programmers know this as a cellular automaton.
 
 !!! warning "Our guess: the size of the towns"
-    How many towns a map gets and how big they grow is **not known**. Our tool picks sizes that look right. The same goes for the number of gates.
+    How many towns a map gets and how big they grow is **not known**. Sample Mission picks sizes that look right. The same goes for the number of gates.
 
 ## What the map builder learned since 2023
 
@@ -127,6 +127,10 @@ The builder is a list of named steps: 158 in August 2023, 186 in March 2026. The
 ## For modders
 
 Street plans are settings, not assets. A patch file cannot move a street. Buildings, walls and houses are ordinary [levels](../formats/level.md) and [prefabs](../formats/prefab.md), and those can be changed.
+
+## Try it
+
+[Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) has had this since v44: **Tools, Sample Mission**, then pick a map type. Start with size 256. A city can take minutes to export and the file can reach 1 GB. It leaves out objectives and enemies.
 
 ## Not known
 

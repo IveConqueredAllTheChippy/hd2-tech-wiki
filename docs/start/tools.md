@@ -4,7 +4,7 @@ description: "Open tools for reading and changing Helldivers 2 files, and what e
 type: index
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 picture: icons/engineering.svg
 sources:
   - "The projects' own repositories"
@@ -18,7 +18,7 @@ All of these are open source or public. Check each project's licence before reus
 | Tool | Good at |
 |---|---|
 | [Filediver](https://github.com/xypwn/filediver) | The main reader. Browses archives, previews and exports models, textures, sound and more. Its source is the best public description of many formats |
-| [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) | A fork with a model grid, armour kit assembly, whole levels, animations and ragdolls, particle effects, the galaxy map, comparisons between builds, and Helldivers 1 |
+| [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) | A fork with a model grid, armour kit assembly, whole levels, animations and ragdolls, particle effects, the galaxy map, comparisons between builds, and Helldivers 1. Since v44 it also opens mods, makes sample [cities and colonies](../concepts/cities-and-colonies.md), shows [skies and planets](../rendering/skies-and-shields.md), clear coat and skin, and writes `.stl` files for 3D printers |
 | [HD2 Audio Modder](https://github.com/RaidingForPants/hd2-audio-modder) | Browses, plays and replaces sounds. [Our fork](https://github.com/IveConqueredAllTheChippy/hd2-audio-modder) needs no Wwise and shows every sound an event plays |
 | [vgmstream](https://github.com/vgmstream/vgmstream) | Decodes the game's Wwise audio |
 | [vkd3d](https://gitlab.winehq.org/wine/vkd3d) and [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) | Turn compiled shaders into something readable. Read [the trap about minus signs](../concepts/traps.md#shader-translation-can-drop-minus-signs) first |

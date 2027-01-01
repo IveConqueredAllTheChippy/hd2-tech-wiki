@@ -4,7 +4,7 @@ description: "There is no file with the map. The game cooks it from zones, noise
 type: concept
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 picture: icons/battlement.svg
 sources:
   - "Own reading of the ground generators and the building blocks of build 2026-12-10"
@@ -26,12 +26,12 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-31 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
 
-You will not find a mission map in the files. The game makes one from a recipe while it loads: a planet has zones, a zone has rules for its ground, and ready-made building blocks are put on top. The recipe can be read, so a tool can cook a map of the same kind. It cannot give you the exact map you played.
+You will not find a mission map in the files. The game makes one from a recipe while it loads: a planet has zones, a zone has rules for its ground, and ready-made building blocks are put on top. The recipe can be read, so a tool can cook a map of the same kind. [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) does that under **Tools, Sample Mission**. It cannot give you the exact map you played.
 
 <!-- contents:start -->
 <details class="contents" open markdown>

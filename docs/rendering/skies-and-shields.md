@@ -4,12 +4,12 @@ description: "Which skies exist as pictures, and what energy shields are made of
 type: concept
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 picture: pictures/shield.jpg
 sources:
   - "Own search of build 2026-12-08"
   - "A working preview: [filediver_Norftech-Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition)"
-  - "Moons, gas giants, rings, suns and the space backdrop: read from the shaders and textures of build 2026-12-10, and drawn in our own viewer"
+  - "Moons, gas giants, rings, suns and the space backdrop: read from the shaders and textures of build 2026-12-10, and drawn in the preview of [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) since v44"
 ---
 # Skies and shields
 
@@ -25,7 +25,7 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-31 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -80,7 +80,7 @@ The shields of Illuminate Overseers and tripods are particle effects. Looking fo
 
 1. Own search of build 2026-12-08
 2. A working preview: [filediver_Norftech-Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition)
-3. Moons, gas giants, rings, suns and the space backdrop: read from the shaders and textures of build 2026-12-10, and drawn in our own viewer
+3. Moons, gas giants, rings, suns and the space backdrop: read from the shaders and textures of build 2026-12-10, and drawn in the preview of [Filediver, Norftech Edition](https://github.com/IveConqueredAllTheChippy/filediver_Norftech-Edition) since v44
 
 <div class="navbox" markdown>
 

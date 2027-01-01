@@ -4,7 +4,7 @@ description: "What nobody here has solved yet, and where to start."
 type: question
 confidence: unknown
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 sources:
   - "Collected from the Not known part of every page"
 ---
@@ -22,7 +22,7 @@ sources:
 | Type | Open question |
 | How sure | [Not solved](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-31 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -50,7 +50,6 @@ If you can answer one of these, or show that a claim here is wrong, please [send
 | Question | Page |
 |---|---|
 | What do the unnamed vertex channels hold? | [Vertices and indices](../formats/mesh-data.md) |
-| What are the second fine layer and the lens cut-out in the colour tables? | [Colour tables](../rendering/colour-tables.md) |
 | What controls stitching on capes? | [Capes](../rendering/capes.md) |
 | What changed in Bink 2 revision `n`? | [Bink video](../formats/bink.md) |
 | What are the twenty unknown bytes in an archive header? | [Patch files](../concepts/patch-files.md) |

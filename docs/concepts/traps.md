@@ -4,7 +4,7 @@ description: "Mistakes that already cost somebody a day."
 type: concept
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-31
+verified: 2027-01-01
 picture: icons/minefield.svg
 sources:
   - "Each one was met while building or checking the tools behind this site"
@@ -23,7 +23,7 @@ sources:
 | Type | Concept |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-31 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -74,6 +74,10 @@ They are masks. A viewer that multiplies them with the picture gets black plants
 ### Everything looks like metal
 
 glTF treats a material as fully metallic unless it says otherwise. If a game material has no metal picture, write metallic 0. Wetness is not metal either: it belongs in the specular level.
+
+### A body that glows white
+
+Some shaders keep a glow mask in the alpha of the colour picture, and some mods leave that mask all white and set `emissive_intensity` to 0. Zero means no glow. A viewer that reads only the mask and the colour shows a white lamp.
 
 ### A head that vanishes in the armoury
 
