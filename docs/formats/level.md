@@ -4,13 +4,14 @@ description: "Placed units, prefabs, effects and trees, with their layers and ov
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/battlement.svg
 sources:
   - "Layout: [Filediver, stingray/level/level.go](https://github.com/xypwn/filediver/blob/master/stingray/level/level.go)"
   - "Layer table: own check on 1,152 levels of build 2026-12-10"
   - "The other header fields: first worked out on an older build, then checked on the same 1,152 levels. 1,927 levels were written back byte for byte"
   - "Positions compared with Filediver's level export: 1,969 placements, largest difference 0.0000033"
+  - "`0x1C`, `0xC4` and `0xC8`: read from the August 2023 build, then checked on the files of 2026-12-10"
 ---
 # Levels
 
@@ -26,7 +27,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -51,6 +52,7 @@ A `level` file lists placed objects: units, prefabs, particle effects and trees.
 | `0x10` | Offset of the extra data |
 | `0x14` | Light overrides |
 | `0x18` | Camera overrides |
+| `0x1C`, `0x20` | An empty [unit](unit.md) header: offset, size (always 192). The same in every level. Copy it as it is |
 | `0x24`, `0x28` | The level's flow graph and its start values |
 | `0x2C`, `0x30` | Trigger boxes: count, offset. 0x50 bytes each, with placement and size |
 | `0x34` to `0x40` | Which unit or entity goes into which step of the flow graph |
@@ -67,7 +69,8 @@ A `level` file lists placed objects: units, prefabs, particle effects and trees.
 | `0xB8` | Layer table |
 | `0xBC` | Trees |
 | `0xC0` | Placed [camera shakes](camera-shake.md): which one, position, inner and outer radius |
-| `0xC8` | Links from a unit to other units. Purpose unknown |
+| `0xC4` | Objects that start broken: count, unit numbers, then a stage for each. 0 = whole, 1 to 3 = more and more destroyed |
+| `0xC8` | **Objective links** from one unit to others, such as a terminal to its door. One u32 per unit: 0, or the offset of a count and unit numbers |
 | `0xCC`, `0xD0` | Path-finding: the role of a unit's collision (none, volume, cutter), and its layer |
 | `0xF0` | Name of the level (full hash) |
 
@@ -94,6 +97,8 @@ The unit list starts right after the header, at `0x100`.
 
 !!! warning "Mind the ground mode"
     If its first bit is set, the height is counted from the terrain, not from zero. The second bit also tilts the object to the slope. 2,735 of 184,228 units use this. A tool that ignores it puts them at the wrong height.
+
+    On a mission block that brings its own ground, the stored height probably already follows that ground. Adding the ground a second time puts things in the air.
 
 **Extra data** is one offset per unit, 0 for none. It points to a list of named values: whole numbers, floats or text. Upgrade levels, spawn point names and similar tags are stored here.
 
@@ -133,8 +138,8 @@ A count, then for each kind of tree: its file (full hash), its layer ranges, and
 
 ## Not known
 
-- A fixed block of 192 bytes at `0x1C`, and the list at `0xC4` that gives each unit a number, mostly 1.
-- What the links at `0xC8` are for.
+- Why every level carries an empty unit header. Probably a placeholder.
+- How stored heights and a block's own ground work together. In 194 objects of current blocks the height counts from the block's zero. One old block looks the other way.
 
 <!-- page-foot:start -->
 ## Sources
@@ -143,6 +148,7 @@ A count, then for each kind of tree: its file (full hash), its layer ranges, and
 2. Layer table: own check on 1,152 levels of build 2026-12-10
 3. The other header fields: first worked out on an older build, then checked on the same 1,152 levels. 1,927 levels were written back byte for byte
 4. Positions compared with Filediver's level export: 1,969 placements, largest difference 0.0000033
+5. `0x1C`, `0xC4` and `0xC8`: read from the August 2023 build, then checked on the files of 2026-12-10
 
 <div class="navbox" markdown>
 

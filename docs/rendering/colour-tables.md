@@ -4,12 +4,14 @@ description: "How armour and weapons get colour, metallic, roughness and wear fr
 type: concept
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2027-01-01
 picture: pictures/helmet.jpg
 sources:
   - "Recipe for base shader `20ae4503d874818e`: 6 runs, 24,576 random pixels, largest difference 0.00004"
   - "Same table columns read by five sister shaders: checked by listing them, not by running them"
   - "Community guide this agrees with on nearly every column: [LUT and Cape Modding Guide](https://docs.google.com/document/d/1A_bsjh-wc6nhuxYodRk5LURugD0mQd2kyctkOqZysks)"
+  - "Clear coat: 6 runs next to the game's shader. Amount and roughness within 0.000002, normal within 0.001"
+  - "Light on iridescence, and the lens cut-out: read from the shaders, not run"
 ---
 # Colour tables
 
@@ -25,7 +27,7 @@ sources:
 | Type | Concept |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -71,7 +73,7 @@ Armour and weapons are painted by a tiny texture called `material_lut`. It is 23
 
 | Column | Holds |
 |---|---|
-| 0 | Main colour. Alpha: kind of surface (0 plain, 1 cloth, 2 and 3 second fine layer, 4 woven fabric) |
+| 0 | Main colour. Alpha: kind of surface (0 plain, 1 cloth, 2 and 3 with a clear coat, 4 woven fabric, which can have a coat too) |
 | 1 | Red: detail layer. Green: detail normal strength. Blue, alpha: where wear 1 and wear 2 start |
 | 2 | Colour of wear 1. Alpha: detail normal strength there |
 | 3, 4 | What drives wear 1 and wear 2 |
@@ -80,8 +82,8 @@ Armour and weapons are painted by a tiny texture called `material_lut`. It is 23
 | 7 | What drives metallic |
 | 8 | Specular level. Alpha: base |
 | 9 | What drives roughness |
-| 10 | Red: base roughness. The rest belongs to the second fine layer |
-| 11 | Second fine layer |
+| 10 | Red: base roughness. **Clear coat:** green: its detail layer, blue: amount, alpha: detail normal strength |
+| 11 | Clear coat roughness: what drives it. Alpha: base |
 | 12 | Cloth fuzz colour. Alpha: its strength |
 | 13 | Red: glow strength, or on cloth how much fuzz takes the main colour. Green: cloth amount. Blue, alpha: iridescence start and end |
 | 14, 15 | Iridescence thickness and strength |
@@ -100,6 +102,42 @@ Armour and weapons are painted by a tiny texture called `material_lut`. It is 23
 
 Two exceptions. Roughness uses "curves outward" and "curves inward" as its third and fourth signals. For wear 1, the cavity signal is also scaled by the detail pattern.
 
+### Clear coat
+
+Kinds 2, 3 and 4 have a coat where column 10 blue is above 0. It is a second, glossy layer with bumps of its own. The fine detail picture is read once more for it, from layer 10 green with the same tiling.
+
+```text
+amount    = 10 blue × (1 - pattern strength)
+roughness = 11 alpha
+          + 11 red   × (detail blue - 0.5)
+          + 11 green × (detail alpha - 0.5)
+          + 11 blue  × max(curvature - 0.5, 0)      keep between 0 and 1
+normal    = base slopes + 10 alpha × detail slopes
+```
+
+In Blender these go into Coat Weight, Coat Roughness and Coat Normal.
+
+!!! warning "Corrected on 2027-01-01"
+    This page used to call columns 10 and 11 a "second fine layer" of unknown use.
+
+### Iridescence
+
+The rainbow sheen comes from one 64 × 64 picture, `content/art_shared/shading_global_lookups/ibl_iridescence_generic_lut`. Across is the thickness, down is how steeply you look at the surface, with the edge of view in the top row.
+
+```text
+t      = (start + (1 - start) × end × thickness)²
+F0     = specular × 0.08, or the colour for metal, at least 0.01
+F      = F0 + (1 - F0) × (1 - N·V)⁵
+k      = 1 - brightness of the colour
+new F0 = F0 × mix(1, picture(t², N·V) / F × k, thickness × strength)
+```
+
+In Blender, multiply Specular Tint by that factor, or Base Color for metal.
+
+### Lens cut-out
+
+Pixels are dropped only where your line of sight passes through the shape of a lens. It is an aiming effect. Leave it out in Blender.
+
 !!! tip "The table holds display colours"
     Colours are mixed as they appear on screen and converted afterwards. Load the table as raw data and convert at the end. Converting first gives wrong mixes.
 
@@ -109,9 +147,7 @@ Across 1,380 readable tables: 8,445 plain slots, 2,178 cloth, 246 of kind 3, 49 
 
 ## Not known
 
-- The second fine layer (columns 10 and 11).
-- The lens cut-out.
-- Iridescence: which column does what comes from a sister shader with named settings, not from a test in game.
+- Iridescence: which column does what comes from a sister shader with named settings. Neither that nor the formula was compared with the game.
 
 <!-- page-foot:start -->
 ## Sources
@@ -119,6 +155,8 @@ Across 1,380 readable tables: 8,445 plain slots, 2,178 cloth, 246 of kind 3, 49 
 1. Recipe for base shader `20ae4503d874818e`: 6 runs, 24,576 random pixels, largest difference 0.00004
 2. Same table columns read by five sister shaders: checked by listing them, not by running them
 3. Community guide this agrees with on nearly every column: [LUT and Cape Modding Guide](https://docs.google.com/document/d/1A_bsjh-wc6nhuxYodRk5LURugD0mQd2kyctkOqZysks)
+4. Clear coat: 6 runs next to the game's shader. Amount and roughness within 0.000002, normal within 0.001
+5. Light on iridescence, and the lens cut-out: read from the shaders, not run
 
 <div class="navbox" markdown>
 
@@ -126,7 +164,7 @@ Across 1,380 readable tables: 8,445 plain slots, 2,178 cloth, 246 of kind 3, 49 
 
 | | |
 |---|---|
-|  | **Colour tables** · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
+|  | **Colour tables** · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Light, exposure and the frame](../rendering/light-and-frame.md) · [Fog and water](../rendering/fog-and-water.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
 
 </div>
 <!-- page-foot:end -->

@@ -4,10 +4,11 @@ description: "A 176-byte file describing one shake."
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/airstrike.svg
 sources:
   - "Own study, checked on 61 of 61 files of build 2026-12-10"
+  - "Rumble formula and unused values: read from the August 2023 build"
 ---
 # Camera shake
 
@@ -23,7 +24,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -75,17 +76,20 @@ offset = sin(2π × frequency × time) × strength × envelope × distance fallo
 
 **Envelope:** from 0 to 1 during attack, down to the sustain level during decay, held, then down to 0 during release. Release begins when the length is over. A shake that starts later with distance travels at 340 m/s.
 
+**Rumble:** if the pulse frequency is above 0, the motor strength is multiplied by `(1 + sin(2π × (frequency × time + phase - 1/4))) / 2`. Mode 3 uses only the first envelope and splits it between left and right.
+
 The inner and outer radius are not in the file. Whatever starts the shake supplies them, for example a [level](level.md).
 
 ## Not known
 
 - How well the field meanings hold in play. The layout fits every file, but no shake has been compared with a recording.
-- The values at `0x84` and `0x88`.
+- Why the values at `0x84` and `0x88` exist. The code that plays a shake never reads them.
 
 <!-- page-foot:start -->
 ## Sources
 
 1. Own study, checked on 61 of 61 files of build 2026-12-10
+2. Rumble formula and unused values: read from the August 2023 build
 
 <div class="navbox" markdown>
 

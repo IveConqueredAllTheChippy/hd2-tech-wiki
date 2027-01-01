@@ -4,7 +4,7 @@ description: "How the game's most common materials turn textures and settings in
 type: index
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 sources:
   - "Every linked page lists its own"
 ---
@@ -24,6 +24,8 @@ Helldivers 2 uses the usual metal and roughness model: base colour, metallic, ro
 [![](../assets/pictures/background.jpg) Rocks, plants and ground](../rendering/world.md){ .tile }
 [![](../assets/icons/smoke.svg) Effect materials](../rendering/effects.md){ .tile }
 [![](../assets/pictures/shield.jpg) Skies and shields](../rendering/skies-and-shields.md){ .tile }
+[![](../assets/icons/orbital-laser.svg) Light, exposure and the frame](../rendering/light-and-frame.md){ .tile }
+[![](../assets/icons/smoke.svg) Fog and water](../rendering/fog-and-water.md){ .tile }
 [![](../assets/pictures/planet.jpg) Planets](../rendering/planets.md){ .tile }
 [![](../assets/pictures/planets.jpg) The war table](../rendering/war-table.md){ .tile }
 [![](../assets/icons/engineering.svg) Rebuilding materials in Blender](../rendering/blender.md){ .tile }
@@ -42,6 +44,8 @@ Helldivers 2 uses the usual metal and roughness model: base colour, metallic, ro
 | Rocks, plants, ground | Planets | [Rocks, plants and ground](world.md) |
 | Smoke, fire, glows | Particle effects | [Effect materials](effects.md) |
 | Shields, sky | Effects | [Skies and shields](skies-and-shields.md) |
+| Lamps, exposure, tone curve | The whole picture | [Light, exposure and the frame](light-and-frame.md) |
+| Fog, water | The whole picture | [Fog and water](fog-and-water.md) |
 | Planets | The big hologram | [Planets](planets.md) |
 | War table | The galaxy map on the ship | [The galactic war table](war-table.md) |
 
@@ -51,4 +55,4 @@ Helldivers 2 uses the usual metal and roughness model: base colour, metallic, ro
 
 For the pages that say so, the formula was written from scratch and run next to the game's own shader on random inputs, offline. The differences were tiny: 0.00004 or less. That proves the formula for that shader. It does not prove that a sister shader behaves the same, and the pages keep the two apart.
 
-Lighting, tone mapping, bloom, fog and wetness are left out. They belong to the renderer, not to the material.
+Lighting, tone curve, bloom, fog and water belong to the renderer, not to the material. They have their own pages, and those come from an older build.

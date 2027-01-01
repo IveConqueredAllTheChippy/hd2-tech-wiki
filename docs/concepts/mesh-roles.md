@@ -4,7 +4,7 @@ description: "Choosing which meshes of a unit to draw."
 type: concept
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/patrol-vehicle.svg
 sources:
   - "Visibility groups of 400 units in build 2026-12-10"
@@ -24,7 +24,7 @@ sources:
 | Type | Concept |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -44,7 +44,7 @@ A unit often holds more meshes than you ever see at once: the intact version, th
 
 1. **Only meshes the unit lists.** A shared [geometry group](../formats/geometry-group.md) also holds meshes the unit does not use. In 98 of the ship's units, drawing those put stretched white walls through the room.
 2. **One distance level.** Take the nearest from the unit's distance table. Do not guess from mesh names, because many are unknown.
-3. **Leave out helpers.** Shadow and collision meshes have [their own base shaders](../rendering/props.md#hide-these-first). Material names such as `m_shadow`, `m_collision` and `deformable_terrain_prevention` mean the same. A normal mesh can have one such group, so leave out the group and keep the mesh. The [flags](../formats/unit.md#mesh-record) help too: `0x1` is drawn, `0x2` casts a shadow, `0x100` only hides what is behind it.
+3. **Leave out helpers.** Shadow and collision meshes have [their own base shaders](../rendering/props.md#hide-these-first). Material names such as `m_shadow`, `m_collision` and `deformable_terrain_prevention` mean the same. A normal mesh can have one such group, so leave out the group and keep the mesh. The [flags](../formats/unit.md#mesh-record) help too: `0x1` is drawn, `0x2` casts a shadow, and a mesh with only `0x100` just tramples the grass.
 4. **Choose whole or wrecked** by the name of the visibility group.
 
 ## Do not trust the hidden flag for wrecks
@@ -74,7 +74,7 @@ A few units list no meshes at all. They are anchors, or something else fills the
 
 | | |
 |---|---|
-|  | [Patch files](../concepts/patch-files.md) · [Layers and biome tags](../concepts/level-layers.md) · **Intact, wrecked and helper meshes** · [The Super Destroyer](../concepts/super-destroyer.md) · [Loading a level in Blender](../concepts/level-in-blender.md) · [Editing a level safely](../concepts/editing-levels.md) · [How clips are played](../concepts/playback.md) · [Mission maps](../concepts/mission-maps.md) · [Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md) · [Explosions, cover and armour](../concepts/explosions-and-armour.md) · [Weapon and stratagem numbers](../concepts/weapon-numbers.md) · [Enemy attack numbers](../concepts/enemy-numbers.md) · [How names are found](../concepts/finding-names.md) · [Traps for tool writers](../concepts/traps.md) |
+|  | [Patch files](../concepts/patch-files.md) · [Layers and biome tags](../concepts/level-layers.md) · **Intact, wrecked and helper meshes** · [The Super Destroyer](../concepts/super-destroyer.md) · [Loading a level in Blender](../concepts/level-in-blender.md) · [Editing a level safely](../concepts/editing-levels.md) · [How clips are played](../concepts/playback.md) · [Mission maps](../concepts/mission-maps.md) · [Cities, factories and colony towns](../concepts/cities-and-colonies.md) · [Helmets and other worn parts](../concepts/worn-parts.md) · [Lua in the engine](../concepts/lua.md) · [Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md) · [Explosions, cover and armour](../concepts/explosions-and-armour.md) · [Weapon and stratagem numbers](../concepts/weapon-numbers.md) · [Enemy attack numbers](../concepts/enemy-numbers.md) · [How names are found](../concepts/finding-names.md) · [Traps for tool writers](../concepts/traps.md) |
 
 </div>
 <!-- page-foot:end -->

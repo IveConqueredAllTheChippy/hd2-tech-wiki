@@ -4,11 +4,12 @@ description: "Lookup lists for sound names, languages, packages, sound lengths a
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/list.svg
 sources:
   - "Own reading: each file described here is read to its last byte on build 2026-12-10"
   - "Sound kinds in `wwise_metadata` agree with a second list for all 12,046 events of an older build"
+  - "Package list and vector field: read from the August 2023 build. The package list then reads to its last byte on 2026-12-10 too"
 ---
 # Small helper tables
 
@@ -24,7 +25,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -57,7 +58,19 @@ The sound file is the [bridge between the two name schemes](hashes.md#a-bridge-b
 !!! warning "Two tables, one behind the other"
     The sound file starts with a u32, 65,536, and then has that many slots of 8 bytes. The second table begins with a u32 of its own. A reader that runs on past the first table is 4 bytes out of step and overwrites good pairs with nonsense. Read the first table and stop.
 
-**Which package holds what:** a u32 version (3), six lists of packages (u32 count, u64 each) and a table. After more tables come blocks that map an asset to its package. A block can hold replacements along an axis. One axis is `planet` (arctic, desert, forest). Another has the values 2, 3 and 4, which is almost surely the enemy side.
+**Which package holds what,** in the order of the file. Every table here is {full hash, full hash} with free slots:
+
+1. u32 version (3). Six lists of shared packages (u32 count, u64 each): scatter, scenario, region, location group, entity, distant war effects.
+2. A table from scenario to package.
+3. The regions that exist (u32 count, u64 each), then a table for them with layers.
+4. A table for building blocks, with layers. The engine calls them stamps.
+5. A table for location groups, with layers.
+6. A table for entities, with layers.
+7. The end mark `0xDEADBEE7`.
+
+Version 2, in August 2023, had one more part after step 2: the scatter packages of each planet. Its entity table had no layers.
+
+**Layers** hold replacements: u32 count, then {axis, value, slots, table}. One axis is the planet kind (arctic, desert, forest). Another is the enemy side (2, 3, 4). A third, "corporation", is known to the program but used by no file.
 
 ## wwise_metadata
 
@@ -80,7 +93,7 @@ u32 count, the Wwise ids, then 64 bytes per event: two f32 in seconds (2 to 60, 
 
 ## vector_field
 
-One file, `global_direction`. Two u32, a program size, a parameter count, the program, then parameters {short hash, offset}. Its only parameter is `velocity`: a constant push, like wind.
+One file, `global_direction`. Two u32 (the second is probably the number of registers), a program size, a parameter count, the program, then parameters {short hash, offset}. The program is a list of steps for a small vector machine with 36 kinds of step. This one has two: add a fixed vector, and end. The vector is the parameter `velocity`, a constant push like wind. [Particle effects](particles.md) can carry programs for the same machine.
 
 ## Others
 
@@ -92,6 +105,7 @@ One file, `global_direction`. Two u32, a program size, a parameter count, the pr
 
 1. Own reading: each file described here is read to its last byte on build 2026-12-10
 2. Sound kinds in `wwise_metadata` agree with a second list for all 12,046 events of an older build
+3. Package list and vector field: read from the August 2023 build. The package list then reads to its last byte on 2026-12-10 too
 
 <div class="navbox" markdown>
 

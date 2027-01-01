@@ -4,7 +4,7 @@ description: "Topics and material that stay off this site."
 type: policy
 confidence: confirmed
 builds: "Not tied to a build"
-verified: 2026-12-30
+verified: 2026-12-31
 sources:
   - "The rules of this site"
 ---
@@ -15,7 +15,7 @@ This site is about reading and understanding files, for modding and preservation
 ## Never
 
 - **Anti-cheat.** How it works, what it notices, or how to get around it.
-- **Protected data.** Keys of any kind, how protected files are opened, or copies of them. Balance numbers are the one exception, see below.
+- **Protected data.** Keys of any kind, how protected files are opened, or copies of them. Balance numbers and city street plans are the only exceptions, see below.
 - **The running game.** Memory addresses, hooking, injected code, or changing how the game behaves while it runs.
 - **The game's servers.** Private addresses, sign-in, or how to call them. Links to public community APIs are fine.
 - **The game's own files.** Models, sounds, textures, scripts, shader code, or long lists copied out of them. The owner adds a small set of icons and rendered pictures to illustrate pages, and nothing else.
@@ -31,6 +31,7 @@ This site is about reading and understanding files, for modding and preservation
 - A short example of a few bytes or names, where the point needs it.
 - Counts, sizes and measurements.
 - **Balance numbers as facts:** damage, armour penetration, push and blast size of released items, and how they changed. The owner decided this on 2026-12-30. Name the build, and use your own table, not a copy of a file.
+- **City street plans as pictures:** the plans that released missions use. The owner decided this on 2026-12-31.
 - Facts about older builds, also from before launch. Not their files, and not where to get them.
 - A small picture you rendered yourself, where it shows what the page explains. Released content only.
 

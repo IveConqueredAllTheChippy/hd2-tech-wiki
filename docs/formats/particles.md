@@ -4,12 +4,13 @@ description: "Effects as stacks of systems: what a particle starts with, how it 
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/smoke.svg
 sources:
   - "Own reading of 3,061 effects of build 2026-12-10 (format version `0x73`), every one to its last byte. The one other effect of that build was not in the sample"
   - "The layout was first worked out on an older build (version `0x68`, 1,870 effects) and then corrected for today's version"
   - "76 effects of many kinds were played in our own viewer and looked right. Of all 3,061, three show nothing within a sensible time, and six have every visible part switched off. None was compared side by side with the game"
+  - "Friction, bounce, distances and the rarer instructions: read from the August 2023 build on 2026-12-31. That they are the same today is likely but not proven"
 ---
 # Particle effects
 
@@ -25,7 +26,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -79,19 +80,25 @@ The header is `0x108` bytes. A particle is a row of numbers, called channels her
 | `0x0C` | u32 × 16 | Size of each channel (16 = vector, 4 = number) |
 | `0x4C`, `0x50` | u32 | Position channel, velocity channel |
 | `0x54`, `0x58` | u32 | Two optional vector channels, for orientation and spin |
+| `0x5C`, `0x60` | f32, u32 | Friction, and the channel that changes it |
+| `0x64`, `0x68` | f32, u32 | Bounce, and its channel |
 | `0x6C`, `0x70` | u32 | Collision group and surface names |
 | `0x74` | u32 | Bit 0 = particles collide with the world |
 | `0x78` | f32 × 16 | Placement inside the effect |
 | `0xB8` | f32 | Radius added when deciding if it is on screen |
+| `0xBC` | u8 | Casts a shadow |
 | `0xBE`, `0xBF` | u8 | Ignore the effect's position, its rotation |
-| `0xC8` | f32 | Hidden beyond this distance, squared |
-| `0xD0` | f32 | Hidden closer than this distance, squared |
+| `0xC4`, `0xCC` | f32 | **New particles** only appear nearer than the first and farther than the second. Both squared |
+| `0xC8`, `0xD0` | f32 | **Drawn** only nearer than the first and farther than the second. Both squared |
+| `0xD4`, `0xD8` | f32 | Collision is switched off beyond the first and on again within the second. Both squared, about 60 m in nearly all |
 | `0xDC`, `0xE0` | u32 | Sound events when particles appear |
 | `0xE4`, `0xE8` | u32 | Start list: count, offset |
 | `0xEC`, `0xF0` | u32 | Motion list: count, offset |
 | `0xF8`, `0xFC` | u32 | Drawing list: count, offset |
 | `0x100` | u32 | Size of the whole system |
 | `0x104` | u32 | 1 for decal systems, else 0 |
+
+An endless effect is dropped as a whole when the camera is beyond the largest of its `0xC4` and `0xC8`, and comes back when you return.
 
 ## Curves and colours
 
@@ -146,11 +153,11 @@ Runs every frame.
 | 5 | 45 | Spin: rotation, speed, age, life, curve |
 | 7 | 7 | Each particle emits into another system, per second |
 | 8 | 11 | The same, per metre travelled. Used for trails |
-| 9 | 57 | Noise-driven jitter, for lightning. Partly guessed |
-| 11 | 48 | **Steady emitter:** per second min, max, curve over the effect, target system, multiplier, velocity kept, spread, unknown |
+| 9 | 57 | Pulls each particle to a point: slow wander, fixed offset and fresh jitter every frame. For lightning |
+| 11 | 48 | **Steady emitter:** per second min, max, curve over the effect, target system, multiplier, velocity kept, spread, unknown. With "spread" on, the particles of one frame are strung out along the way the effect moved |
 | 12 | 34 | **Burst emitter:** 10 times, 10 minimum counts, 10 maximum counts, velocity kept, target system, multiplier. Time 100 = unused |
 | 13 | 4 | Emit per metre the effect moves |
-| 17 | 5 | Follow the effect as it moves |
+| 17 | 5 | Glue particles to the effect, turning included: position, two directions (-1 = none), velocity |
 | 18 | 6 | Stretch a beam between two variables |
 | 19, 20 | 4, 3 | Number from a variable; multiply two numbers |
 | 21 | 48 | Orbit the effect's axis |
@@ -167,7 +174,7 @@ Runs every frame.
 
 Sizes for the rarer ones, so a reader does not lose its place: 10 = 8, 14 = 10, 15 = 8, 16 = 3, 22 = 6, 23 = 10, 24 = 3, 27 = 46, 31 = 6. Number 27 is followed by its own data in the older version and was not needed for any current file.
 
-The least number of particles in 12, 33 and 36 can be negative, for example -5 to 1. Probably nothing appears when the random number is 0 or less.
+The least number of particles in 12, 33 and 36 can be negative, for example -5 to 1. A result below 0 counts as 0, so that is a rare single particle.
 
 ## Drawing list
 
@@ -202,7 +209,7 @@ Formats 0 to 3 are one to four floats, 4 is four bytes, and 35 is four half floa
 
 **Random orientation (start 24):** the first angle turns about Z, the second about X, the third about Y.
 
-**Light:** `0xCC` kind (0 point, 1 spot, 4 a third kind), `0xD4` and `0xD8` falloff start and end × size, `0xDC` added to the size, `0xE0` brightness, `0xE4` and `0xE8` inner and outer angle in radians.
+**Light:** `0xCC` kind (0 point, 1 spot, 4 tube), `0xD4` and `0xD8` falloff start and end × size, `0xDC` added to the size, `0xE0` brightness, `0xE4` and `0xE8` inner and outer angle in radians.
 
 ### Drawing instructions
 
@@ -214,8 +221,8 @@ Formats 0 to 3 are one to four floats, 4 is four bytes, and 35 is four half floa
 | 4 | 47 | **Size** | random size, age, life, offset, curve, use the effect's time, axis (0 width, 1 height, 2 depth, 3 all) |
 | 5 | 128 | **Colour and opacity** | age, life, opacity curve, second opacity curve over the effect, colour track, colour time, offset, format, brightness channel, brightness on |
 | 6 | 4 | Copy a number | channel, offset, component |
-| 9 | 8 | Fade by distance (guess) | |
-| 10 | 4 | Face the camera (guess) | |
+| 9 | 8 | Fade by distance along the view | position, 2 offsets, near start, near length, far end, far length |
+| 10 | 4 | Shrink to nothing when fully transparent | |
 | 11 | 7 | **Stretch by speed** | velocity, size offset, speed min, max, stretch min, max |
 | 13 | 3 | Copy a direction | channel, offset |
 | 15 | 87 | **Light colour** | age, life, opacity curve, colour track, colour time, offset, brightness on, brightness channel |
@@ -248,8 +255,8 @@ How the numbers combine:
 ## Not known
 
 - What the distance at `0x0C` does, and whether builds between the two versions use one of these layouts or a third.
-- System fields `0x5C` to `0x68`, `0xBC`, `0xC0`, `0xC4`, `0xCC`, `0xD4` and `0xD8`. Several are distances.
-- The fields of drawing instructions 9 and 10.
+- What the second option bit at `0x74` changes.
+- The extra word in motion 11, and start instruction 28.
 
 <!-- page-foot:start -->
 ## Sources
@@ -257,6 +264,7 @@ How the numbers combine:
 1. Own reading of 3,061 effects of build 2026-12-10 (format version `0x73`), every one to its last byte. The one other effect of that build was not in the sample
 2. The layout was first worked out on an older build (version `0x68`, 1,870 effects) and then corrected for today's version
 3. 76 effects of many kinds were played in our own viewer and looked right. Of all 3,061, three show nothing within a sensible time, and six have every visible part switched off. None was compared side by side with the game
+4. Friction, bounce, distances and the rarer instructions: read from the August 2023 build on 2026-12-31. That they are the same today is likely but not proven
 
 <div class="navbox" markdown>
 

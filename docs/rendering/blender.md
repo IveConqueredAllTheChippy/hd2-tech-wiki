@@ -4,7 +4,7 @@ description: "Settings and rules that decide whether a rebuilt material looks ri
 type: concept
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2027-01-01
 picture: icons/engineering.svg
 sources:
   - "The Super Destroyer rebuilt in Blender: 1,823 models, positions within 0.0000033 of Filediver's export"
@@ -24,7 +24,7 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2027-01-01 |
 
 </div>
 <!-- page-info:end -->
@@ -71,6 +71,7 @@ One material holds many passes. Judge it by its main pass: outline and wireframe
 ## Known limits
 
 - Light and glow strength have to be set by eye.
+- Clear coat and rainbow sheen can be rebuilt: see [Colour tables](colour-tables.md#clear-coat).
 - Screens and holograms get their pictures from the running game.
 - Skin and hair match Principled inputs only roughly.
 
@@ -86,7 +87,7 @@ One material holds many passes. Judge it by its main pass: outline and wireframe
 
 | | |
 |---|---|
-|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · **Rebuilding materials in Blender** |
+|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · [Skin tones](../rendering/skin.md) · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Light, exposure and the frame](../rendering/light-and-frame.md) · [Fog and water](../rendering/fog-and-water.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · **Rebuilding materials in Blender** |
 
 </div>
 <!-- page-foot:end -->

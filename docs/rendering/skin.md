@@ -4,10 +4,11 @@ description: "Bare skin uses a picture of table positions and one table layer pe
 type: concept
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-29
+verified: 2026-12-31
 picture: icons/robotics.svg
 sources:
   - "Offline renders of five armours in every tone. Not compared with the game"
+  - "Head shaders: tried in the live game on 2026-12-31 with a head as a helmet"
 ---
 # Skin tones
 
@@ -23,7 +24,7 @@ sources:
 | Type | Concept |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-29 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -38,6 +39,13 @@ Armours that show bare skin use the base material `content/art_shared/base_shade
 
 A tool that reads only the first layer shows every diver in the first tone.
 
+## Heads
+
+The ship's crew use two other shaders: `skin_human` for skin and `eye_human_simple` for eyes. `skin_human` draws two highlights on alternate pixels, which look like one soft shine.
+
+- **Alpha is roughness there, not see-through.** A viewer that takes it for opacity shows speckled black heads and white eyes.
+- Neither shader works in menus. See [Shaders for menus](../concepts/worn-parts.md#shaders-for-menus) before you put a head on a diver.
+
 ## Judgement calls
 
 - The table is most likely in display colours, like the armour tables. Read as linear, even the darkest tone turns out pale grey.
@@ -47,6 +55,7 @@ A tool that reads only the first layer shows every diver in the first tone.
 ## Sources
 
 1. Offline renders of five armours in every tone. Not compared with the game
+2. Head shaders: tried in the live game on 2026-12-31 with a head as a helmet
 
 <div class="navbox" markdown>
 
@@ -54,7 +63,7 @@ A tool that reads only the first layer shows every diver in the first tone.
 
 | | |
 |---|---|
-|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · **Skin tones** · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
+|  | [Colour tables](../rendering/colour-tables.md) · [Camo and patterns](../rendering/camo-and-patterns.md) · [Markings and dirt](../rendering/markings-and-dirt.md) · [Capes](../rendering/capes.md) · **Skin tones** · [Prop materials](../rendering/props.md) · [Rocks, plants and ground](../rendering/world.md) · [Effect materials](../rendering/effects.md) · [Skies and shields](../rendering/skies-and-shields.md) · [Light, exposure and the frame](../rendering/light-and-frame.md) · [Fog and water](../rendering/fog-and-water.md) · [Planets](../rendering/planets.md) · [The war table](../rendering/war-table.md) · [Rebuilding materials in Blender](../rendering/blender.md) |
 
 </div>
 <!-- page-foot:end -->

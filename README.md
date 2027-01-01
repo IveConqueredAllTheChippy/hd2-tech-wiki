@@ -32,6 +32,7 @@ Then open http://127.0.0.1:8000/hd2-tech-wiki/. Before you send a change, run `c
 | `docs/` | The pages |
 | `templates/` | A starting point for each kind of page |
 | `tools/pages.py` | Makes the info, contents, source and link boxes, and the status page |
+| `tools/link_preview.py` | Adds the picture and text that a shared link shows |
 | `tools/wikicheck/` | Looks for things that must not be published |
 
 ## Licence

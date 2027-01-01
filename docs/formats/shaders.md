@@ -4,7 +4,7 @@ description: "Programs, conditions, passes and render states around compiled Dir
 type: format
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-28
+verified: 2026-12-31
 picture: icons/orbital-laser.svg
 sources:
   - "Own reading of all 542 base shaders and 912 shader libraries of build 2026-12-10, every file to its last byte"
@@ -23,7 +23,7 @@ sources:
 | Type | File format |
 | How sure | [Confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-28 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -97,6 +97,10 @@ Each is an id, a kind (0 = fixed value, 1 = taken from a setting) and a value. V
 Depth comparison is usually "greater or equal", so the depth buffer is reversed.
 
 Judge a material by its main drawing pass. One material has many passes, and helper passes such as the selection outline have blending of their own.
+
+## Samplers
+
+A sampler also has settings in the same form. Number **13** means that the texture with the same name is read through its second view, which is probably the one for colour (sRGB). So 13 marks a colour picture. This was read in the August 2023 build.
 
 ## Names are gone from the code
 

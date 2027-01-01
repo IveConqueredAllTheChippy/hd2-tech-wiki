@@ -4,7 +4,7 @@ description: "Pages that explain how several file types work as one."
 type: index
 confidence: confirmed
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 sources:
   - "Every linked page lists its own"
 ---
@@ -23,6 +23,9 @@ Format pages describe one file type at a time. These pages follow a thing across
 [![](../assets/icons/engineering.svg) Editing a level safely](../concepts/editing-levels.md){ .tile }
 [![](../assets/icons/jump-pack.svg) How clips are played](../concepts/playback.md){ .tile }
 [![](../assets/icons/battlement.svg) Mission maps](../concepts/mission-maps.md){ .tile }
+[![](../assets/pictures/city.jpg) Cities, factories and colony towns](../concepts/cities-and-colonies.md){ .tile }
+[![](../assets/pictures/helmet.jpg) Helmets and other worn parts](../concepts/worn-parts.md){ .tile }
+[![](../assets/icons/list.svg) Lua in the engine](../concepts/lua.md){ .tile }
 [![](../assets/icons/jump-pack.svg) Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md){ .tile }
 [![](../assets/icons/airstrike.svg) Explosions, cover and armour](../concepts/explosions-and-armour.md){ .tile }
 [![](../assets/icons/target.svg) Weapon and stratagem numbers](../concepts/weapon-numbers.md){ .tile }
@@ -43,6 +46,9 @@ Format pages describe one file type at a time. These pages follow a thing across
 - [How clips are played](playback.md): blending, additive clips and root motion.
 - [Editing a level safely](editing-levels.md): which numbers must not shift.
 - [How a mission map is built](mission-maps.md): zones, noise, paint and building blocks.
+- [Cities, factories and colony towns](cities-and-colonies.md): streets by hand, buildings by chance.
+- [Helmets and other worn parts](worn-parts.md): how they hang on the diver, and how they can move.
+- [Lua in the engine](lua.md): the scripts that do almost nothing.
 - [Gravity, knockback and ragdolls](gravity-and-ragdolls.md): who can be thrown, and why most enemies cannot.
 - [Explosions, cover and armour](explosions-and-armour.md): what a hit does besides damage.
 - [Weapon and stratagem numbers](weapon-numbers.md): damage, armour penetration and push of what divers use.

@@ -4,11 +4,12 @@ description: "Physics files: bodies, shapes and the Havok data inside."
 type: format
 confidence: partly
 builds: "2026-12-10"
-verified: 2026-12-30
+verified: 2026-12-31
 picture: icons/shield-relay.svg
 sources:
   - "Own reading of build 2026-12-10: 3,184 convex hulls and 213 triangle meshes checked"
   - "Shape data is a Havok 2019.1 tagfile, which carries its own type descriptions"
+  - "Children of a compound: matrix against Havok data in 357 compounds of August 2023 and 493 of build 2026-12-10"
 ---
 # Collision shapes
 
@@ -24,7 +25,7 @@ sources:
 | Type | File format |
 | How sure | [Partly confirmed](../start/confidence.md){ .sure } |
 | Builds | 2026-12-10 |
-| Last checked | 2026-12-30 |
+| Last checked | 2026-12-31 |
 
 </div>
 <!-- page-info:end -->
@@ -81,6 +82,11 @@ The name of the resource is a full hash at `0x38` of the file. The offsets of th
 
 Children of a compound have no block of their own. The last parent holds the geometry.
 
+**Where a child goes.** Children are ordinary shape records with flag `0x10`, in the same order as in the Havok data.
+
+- Box, capsule and sphere: use the matrix at `0x10` of the child's own record.
+- Points taken from the compound's Havok data: use the placement stored there, and **not** the record's matrix as well. In 89 of 1,753 children that matrix also holds a scale or a mirror that the points already have.
+
 ## Geometry
 
 The `SH` block wraps a Havok binary tagfile (`TAG0`). Its sections have big-endian sizes and include a table of types, so a reader can walk it without Havok's own tools.
@@ -111,7 +117,6 @@ Bodies that enemies must walk around carry a block marked `NMOD`. It was read on
 
 ## Not known
 
-- How the children of a compound shape are placed.
 - The vehicle block in detail.
 
 How gravity and pushes use these bodies is on [Gravity, knockback and ragdolls](../concepts/gravity-and-ragdolls.md).
@@ -123,6 +128,7 @@ Tools made for older Havok games, such as those for Skyrim, expect a different c
 
 1. Own reading of build 2026-12-10: 3,184 convex hulls and 213 triangle meshes checked
 2. Shape data is a Havok 2019.1 tagfile, which carries its own type descriptions
+3. Children of a compound: matrix against Havok data in 357 compounds of August 2023 and 493 of build 2026-12-10
 
 <div class="navbox" markdown>
 
